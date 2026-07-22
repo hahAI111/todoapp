@@ -1,0 +1,49 @@
+# HPA (水平 Pod 自动扩缩): CPU 超过 60% 就扩, 低于就缩
+# 前提: 集群有 metrics-server (AKS 默认已装)
+#
+# 观察: kubectl get hpa -n todo -w
+# 压测触发: kubectl run -it --rm test --image=busybox --restart=Never -- \
+#   sh -c "while true; do wget -q -O- http://backend.todo/api/todos; done"
+
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: backend-hpa
+  namespace: todo
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: backend
+
+  minReplicas: 2      # 最少 2 个 (高可用)
+  maxReplicas: 10     # 最多 10 个 (成本上限)
+
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 60   # 平均 CPU 使用率超过 60% 就扩
+
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80
+
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 60    # 扩快点
+      policies:
+      - type: Percent
+        value: 100                       # 一次最多翻倍
+        periodSeconds: 60
+    scaleDown:
+      stabilizationWindowSeconds: 300   # 缩慢点 (防抖)
+      policies:
+      - type: Percent
+        value: 10                        # 一次最多缩 10%
+        periodSeconds: 60

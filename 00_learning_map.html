@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fullstack + AKS 实战学习地图 · 从零搭一个 Todo App 到上线</title>
+<style>
+:root{--blue:#0078d4;--dark:#005a9e;--green:#107c10;--text:#24292e;--bg-code:#f6f8fa;--border:#e1e4e8;--warn:#fff8c5;--red:#a4262c;--purple:#5c2d91;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Microsoft YaHei",sans-serif;line-height:1.85;color:var(--text);max-width:1140px;margin:0 auto;padding:40px 50px;background:#fcfcfc;font-size:16px;}
+header{border-bottom:4px solid var(--blue);margin-bottom:30px;padding-bottom:16px;}
+header h1{font-size:2em;color:var(--blue);margin:0 0 6px;}
+header .subtitle{color:#666;font-style:italic;}
+h2{font-size:1.55em;color:#fff;background:var(--blue);padding:10px 18px;border-radius:4px;margin-top:40px;}
+h3{font-size:1.22em;color:var(--dark);border-bottom:2px solid var(--border);padding-bottom:6px;margin-top:26px;}
+h4{color:var(--dark);margin-top:20px;}
+.box{background:#fff;border:1px solid var(--border);border-left:6px solid var(--blue);padding:14px 18px;margin:14px 0;border-radius:0 4px 4px 0;}
+.tip{background:var(--warn);border:1px solid #d4a017;padding:14px 18px;margin:14px 0;border-radius:6px;}
+.tip::before{content:"提示 · ";color:#8a6d0a;font-weight:700;}
+.find{background:#eaf5ff;border-left:6px solid var(--blue);padding:14px 18px;margin:14px 0;border-radius:0 4px 4px 0;}
+.find::before{content:"关键 · ";color:var(--blue);font-weight:700;}
+.qa{background:#f5f0fa;border:2px solid var(--purple);padding:14px 20px;margin:16px 0;border-radius:8px;}
+.qa::before{content:"经验心得 · ";color:var(--purple);font-weight:700;}
+.warn{background:#fce8e8;border:1px solid var(--red);border-left:6px solid var(--red);padding:12px 16px;margin:14px 0;border-radius:0 4px 4px 0;}
+.warn::before{content:"坑 · ";color:var(--red);font-weight:700;}
+.big{background:#e6f7e6;border:2px solid var(--green);padding:14px 18px;margin:20px 0;border-radius:8px;}
+.big::before{content:"一句话记住 · ";color:var(--green);font-weight:700;}
+.phase{background:#fff;border:2px solid var(--blue);padding:16px 20px;margin:22px 0;border-radius:8px;box-shadow:0 3px 10px rgba(0,120,212,.1);}
+.phase h3{margin-top:0;border:none;color:var(--blue);}
+.phase h3::before{content:"阶段 ";}
+code{background:var(--bg-code);padding:1px 6px;border-radius:3px;font-family:"Cascadia Code",Consolas,monospace;font-size:.92em;color:#c7254e;}
+pre{background:var(--bg-code);border:1px solid var(--border);padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.55;}
+pre code{background:transparent;padding:0;color:var(--text);font-size:.9em;}
+table{width:100%;border-collapse:collapse;margin:16px 0;}
+th,td{border:1px solid var(--border);padding:10px 14px;text-align:left;vertical-align:top;}
+th{background:var(--bg-code);color:var(--dark);}
+tr:nth-child(even){background:#fafbfc;}
+.flow{background:#fff;border:1px solid var(--border);padding:16px;margin:16px 0;border-radius:8px;font-family:"Cascadia Code",Consolas,monospace;font-size:.86em;line-height:1.7;white-space:pre;overflow-x:auto;}
+kbd{background:#eaeaea;border:1px solid #ccc;border-bottom-width:2px;border-radius:3px;padding:1px 6px;font-family:monospace;font-size:.9em;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Fullstack + AKS 实战学习地图</h1>
+<div class="subtitle">用一个 Todo App 例子，从写第一行代码到上线 AKS 全过程 · 覆盖 PM / 前端 / 后端 / 容器 / K8s / 云 / 运维 / 监控</div>
+</header>
+
+<!-- === STUDY PLAN START === -->
+<section id="study-plan" style="background:#fff;border:2px solid #107c10;padding:22px 28px;border-radius:8px;margin:24px 0;box-shadow:0 3px 12px rgba(16,124,16,.1);">
+<h2 style="background:#107c10;color:#fff;padding:10px 18px;border-radius:4px;margin:-22px -28px 20px;">完整学习计划 · 从 0 到能上线</h2>
+
+<div style="background:#f5f0fa;border-left:6px solid #5c2d91;padding:14px 18px;margin-bottom:20px;border-radius:0 4px 4px 0;">
+<strong>目标</strong>: 掌握完整交付一个 Todo App 的能力 - 从写代码到上线云端, 涉及前端 / 后端 / 数据库 / 容器 / Kubernetes / CI/CD / 监控.
+</div>
+
+<h3>Week 1 · 打通全栈本地环境</h3>
+<table style="width:100%;border-collapse:collapse;margin:12px 0;">
+<tr style="background:#f6f8fa;"><th style="border:1px solid #e1e4e8;padding:8px 12px;text-align:left;">天</th><th style="border:1px solid #e1e4e8;padding:8px 12px;text-align:left;">目标</th><th style="border:1px solid #e1e4e8;padding:8px 12px;text-align:left;">产出</th></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 1</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">环境自检 + 本地跑通 Todo App (postgres + node + react)</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">已完成 (见下方日志)</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 2</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">读 server.ts 和 App.tsx 的注释; 用 F12 Network 观察请求</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">笔记: 一个请求走过的每一层</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 3</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">加一个 "分类标签" 字段: schema → migrate → server.ts → App.tsx 全套改</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">Todo 有了 tag 字段</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 4</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">加一个新 API: 按 tag 过滤; 前端加下拉筛选</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">前后端都改一遍</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 5-7</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">熟悉常用 Linux 命令 + Docker 基础 + git 提交项目到 GitHub</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">项目进 GitHub</td></tr>
+</table>
+
+<h3>Week 2 · Kubernetes 基础 (本地 minikube)</h3>
+<table style="width:100%;border-collapse:collapse;margin:12px 0;">
+<tr style="background:#f6f8fa;"><th style="border:1px solid #e1e4e8;padding:8px 12px;text-align:left;">天</th><th style="border:1px solid #e1e4e8;padding:8px 12px;text-align:left;">目标</th></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 8</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">装 minikube, 跑一个 nginx pod, 理解 pod / service / deployment</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 9-10</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">Todo 镜像本地构建, kubectl apply 部署到 minikube</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 11</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">加 Ingress, 让浏览器不用端口转发直接访问</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 12</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">加探针 + 资源限制, 试着杀 pod 看会不会自愈</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 13-14</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">HPA 自动扩缩 + NetworkPolicy 隔离 + 用 kubectl 排查问题</td></tr>
+</table>
+
+<h3>Week 3 · 上 Azure AKS · 云上跑</h3>
+<table style="width:100%;border-collapse:collapse;margin:12px 0;">
+<tr style="background:#f6f8fa;"><th style="border:1px solid #e1e4e8;padding:8px 12px;text-align:left;">天</th><th style="border:1px solid #e1e4e8;padding:8px 12px;text-align:left;">目标</th></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 15</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">建 AKS 集群 + ACR (镜像仓库)</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 16</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">用 az acr build 云端构建镜像 (绕开公司 npm 代理坑)</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 17</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">YAML 里镜像地址改成 ACR 的, kubectl apply 部署</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 18</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">配 Ingress + 域名 + Let's Encrypt HTTPS</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 19</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">改后端连 Azure Database for PostgreSQL (托管 DB)</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 20-21</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">配 Azure Monitor 看指标 + Application Insights 看请求追踪</td></tr>
+</table>
+
+<h3>Week 4 · CI/CD + 运维</h3>
+<table style="width:100%;border-collapse:collapse;margin:12px 0;">
+<tr style="background:#f6f8fa;"><th style="border:1px solid #e1e4e8;padding:8px 12px;text-align:left;">天</th><th style="border:1px solid #e1e4e8;padding:8px 12px;text-align:left;">目标</th></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 22-23</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">GitHub Actions: push main 自动构建 + 部署到 AKS</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 24-25</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">加压测 (k6 / hey), 观察 HPA 扩容</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 26</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">模拟故障: 杀数据库看应用怎么反应</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 27</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">改进: 加缓存 (Redis) + 加异步任务 (Service Bus)</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 28</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">写完整复盘: 学到什么 + 踩过哪些坑 + 下一步</td></tr>
+</table>
+
+<div style="background:#fff8c5;border:1px solid #d4a017;padding:14px 18px;margin:16px 0;border-radius:6px;">
+<strong>提示</strong>: 不用死板按天走. 顺就跳跳看, 卡就多花一天. 目标是<strong>每一步跑通 + 能讲清原理</strong>, 不是赶进度.
+</div>
+
+<div style="background:#eaf5ff;border-left:6px solid #0078d4;padding:14px 18px;margin:16px 0;border-radius:0 4px 4px 0;">
+<strong>4 周后你会具备的能力</strong>:
+<ul style="margin:8px 0 0 20px;padding:0;">
+<li>本地开发 3 个进程的全栈应用</li>
+<li>用 Docker 打包应用</li>
+<li>在 Kubernetes 上部署 + 排查问题</li>
+<li>写 K8s YAML (Deployment / Service / Ingress / HPA / NetworkPolicy)</li>
+<li>用 Azure AKS + ACR + Application Insights</li>
+<li>写 CI/CD 自动化流水线</li>
+<li>做压测 + 观察指标 + 排查故障</li>
+</ul>
+</div>
+
+</section>
+<!-- === STUDY PLAN END === -->
+
+<!-- === AUTO-TOC START === -->
+<nav class="auto-toc" style="background:#fff;border:2px solid #0078d4;padding:20px 26px;border-radius:8px;margin:24px 0;">
+<h3 style="margin-top:0;border:none;color:#0078d4;">目录 (自动生成 · 全文导航)</h3>
+<div style="columns:2;column-gap:28px;">
+<ul style="list-style:none;padding-left:0;margin:0;font-size:.94em;line-height:1.9;">
+<li style="font-weight:700;color:#005a9e;"><a href="#sec-001" style="text-decoration:none;color:inherit;">📘 区块 2 · 知识地图 (你要懂什么)</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-002" style="text-decoration:none;color:inherit;">1. 项目整体架构</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-003" style="text-decoration:none;color:inherit;">1. 项目整体架构 · 三层结构</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-004" style="text-decoration:none;color:inherit;">2. 每一层各自的文件</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-005" style="text-decoration:none;color:inherit;">3. 一次用户点击, 数据怎么流</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-006" style="text-decoration:none;color:inherit;">4. 一图看懂技术栈</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-007" style="text-decoration:none;color:inherit;">5. Todo App 涉及的技术总表</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-008" style="text-decoration:none;color:inherit;">6. React 到底是什么</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-009" style="text-decoration:none;color:inherit;">7. HTTP 请求到底是什么 · 前端为什么要&quot;请求后端&quot;</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-010" style="text-decoration:none;color:inherit;">8. Vite / npm / Express / Prisma 都是&quot;中间人&quot;</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-011" style="text-decoration:none;color:inherit;">9. Dockerfile 构建思路 · 怎么写一个 Dockerfile</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-012" style="text-decoration:none;color:inherit;">2. Linux 命令 (按频率排)</a></li>
+<li style="font-weight:700;color:#005a9e;"><a href="#sec-013" style="text-decoration:none;color:inherit;">📝 区块 3 · 实操日志 (你亲手做过什么)</a></li>
+<li style="font-weight:700;color:#005a9e;"><a href="#sec-014" style="text-decoration:none;color:inherit;">▸ Week 1 · 打通全栈本地环境</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-015" style="text-decoration:none;color:inherit;">Day 1 · 环境自检 + 本地跑通 Todo App ✅</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-016" style="text-decoration:none;color:inherit;">Day 1 · 目标</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-017" style="text-decoration:none;color:inherit;">Day 1 · Step 4 (新版): 用 docker 只起数据库</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-018" style="text-decoration:none;color:inherit;">Day 1 · Step 5: 后端本地跑</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-019" style="text-decoration:none;color:inherit;">Day 1 · Step 6: 前端本地跑</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-020" style="text-decoration:none;color:inherit;">Day 1 · Step 7: 打开浏览器验证</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-021" style="text-decoration:none;color:inherit;">Day 1 · ✅ 最终能跑通的正确步骤 (真实版, 排除坑之后)</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-022" style="text-decoration:none;color:inherit;">Day 2 · 读代码 + 观察请求 ✅ 已完成</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-023" style="text-decoration:none;color:inherit;">Day 3 · 加&quot;分类标签&quot;字段 ✅ 已完成 (含 Day 4 前端筛选!)</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-024" style="text-decoration:none;color:inherit;">Day 4 · 加按 tag 过滤 API + 前端筛选 ✅ 已完成 (Day 3 顺手做完)</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-025" style="text-decoration:none;color:inherit;">Day 5-7 · Linux 命令 + git 提交项目 ⏳ 待做</a></li>
+<li style="font-weight:700;color:#005a9e;"><a href="#sec-026" style="text-decoration:none;color:inherit;">▸ Week 2 · Kubernetes 基础 (本地 minikube)</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-027" style="text-decoration:none;color:inherit;">Day 8 · 装 minikube + 跑第一个 pod ⏳</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-028" style="text-decoration:none;color:inherit;">Day 9-10 · 部署 Todo 到 minikube ⏳</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-029" style="text-decoration:none;color:inherit;">Day 11 · 加 Ingress ⏳</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-030" style="text-decoration:none;color:inherit;">Day 12 · 探针 + 资源限制 ⏳</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-031" style="text-decoration:none;color:inherit;">Day 13-14 · HPA + NetworkPolicy + 排查 ⏳</a></li>
+<li style="font-weight:700;color:#005a9e;"><a href="#sec-032" style="text-decoration:none;color:inherit;">▸ Week 3 · 上 Azure AKS (云上跑)</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-033" style="text-decoration:none;color:inherit;">Day 15 · 建 AKS + ACR ⏳</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-034" style="text-decoration:none;color:inherit;">Day 16 · az acr build 云端构建镜像 ⏳</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-035" style="text-decoration:none;color:inherit;">Day 17 · YAML 改镜像地址 + kubectl apply ⏳</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-036" style="text-decoration:none;color:inherit;">Day 18 · Ingress + 域名 + HTTPS ⏳</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-037" style="text-decoration:none;color:inherit;">Day 19 · 连 Azure Database for PostgreSQL ⏳</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-038" style="text-decoration:none;color:inherit;">Day 20-21 · Azure Monitor + Application Insights ⏳</a></li>
+<li style="font-weight:700;color:#005a9e;"><a href="#sec-039" style="text-decoration:none;color:inherit;">▸ Week 4 · CI/CD + 运维</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-040" style="text-decoration:none;color:inherit;">Day 22-23 · GitHub Actions 自动化 ⏳</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-041" style="text-decoration:none;color:inherit;">Day 24-25 · 压测 + 观察 HPA ⏳</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-042" style="text-decoration:none;color:inherit;">Day 26 · 故障演练 ⏳</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-043" style="text-decoration:none;color:inherit;">Day 27 · 加缓存 + 异步任务 ⏳</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-044" style="text-decoration:none;color:inherit;">Day 28 · 完整复盘 · 一段话总结 ⏳</a></li>
+<li style="font-weight:700;color:#005a9e;"><a href="#sec-045" style="text-decoration:none;color:inherit;">🚀 产品迭代计划 · Todo App → 学习打卡超级 App</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-046" style="text-decoration:none;color:inherit;">P1 · 学习打卡基础 (30 分钟)</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-047" style="text-decoration:none;color:inherit;">P2 · 数据可视化 + 日记 (60 分钟)</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-048" style="text-decoration:none;color:inherit;">P3 · AI 智能建议 (要 Azure OpenAI Key)</a></li>
+<li style="color:#333;">&nbsp;&nbsp;&nbsp;&nbsp;<a href="#sec-049" style="text-decoration:none;color:inherit;">启动条件</a></li>
+</ul>
+</div>
+</nav>
+<!-- === AUTO-TOC END === -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 目录会在这后面自动插入 -->
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!--                     区块 1 · 学习计划                          -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!--                     区块 2 · 知识地图 (你要懂什么)           -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+
+<h2 style="background:#0078d4;color:#fff;padding:14px 22px;border-radius:6px;margin-top:60px;font-size:1.7em;" id="sec-001">📘 区块 2 · 知识地图 (你要懂什么)</h2>
+
+<div class="big" style="border-color:#0078d4;background:#eaf5ff;">
+这一区是<strong>参考手册</strong>: 从架构 → 前端 → 后端 → 数据 → 容器 → K8s → HTTP → Linux 命令. 想懂哪块直接跳目录. <strong>不用一次读完</strong>, 用到再回来查.
+</div>
+<h3 id="sec-002">1. 项目整体架构</h3>
+
+<div class="big" style="border-color:#5c2d91;background:#f5f0fa;">
+这一节回答: <strong>整个项目里 30 个文件, 各自站在哪个位置, 谁调谁?</strong> 看完这张图, 项目所有代码你都能定位.
+</div>
+
+<h3 id="sec-003">1. 项目整体架构 · 三层结构</h3>
+
+<pre class="flow">
+              ┌─────────────────────────────────┐
+              │        浏览器 (Chrome)          │
+              │  http://localhost:5173          │
+              └───────────────┬─────────────────┘
+                              │  HTTP
+                              ▼
+        ╔═════════════════════════════════════════╗
+        ║  第 1 层: 前端 · todo-frontend/        ║
+        ║  端口 5173  ·  Vite dev server         ║
+        ║                                          ║
+        ║   index.html  ← 唯一 HTML 入口          ║
+        ║       │                                  ║
+        ║       ▼                                  ║
+        ║   src/main.tsx  ← 挂载 React 到页面    ║
+        ║       │                                  ║
+        ║       ▼                                  ║
+        ║   src/App.tsx  ← 页面组件 (Todo 界面)  ║
+        ║       │  用 axios 调                     ║
+        ║       ▼                                  ║
+        ║   /api/todos   ← Vite 帮你代理           ║
+        ╚═══════════════════╤═════════════════════╝
+                            │  转发 /api/*
+                            ▼
+        ╔═════════════════════════════════════════╗
+        ║  第 2 层: 后端 · todo-backend/         ║
+        ║  端口 8080  ·  Node.js + Express       ║
+        ║                                          ║
+        ║   src/server.ts  ← API 路由 + 业务逻辑 ║
+        ║       │  用 Prisma 查                   ║
+        ║       ▼                                  ║
+        ║   prisma/schema.prisma  ← 表结构定义   ║
+        ║       │  生成 Prisma Client              ║
+        ║       ▼                                  ║
+        ║   SQL 语句                              ║
+        ╚═══════════════════╤═════════════════════╝
+                            │  TCP 连接
+                            ▼
+        ╔═════════════════════════════════════════╗
+        ║  第 3 层: 数据库                        ║
+        ║  端口 5432  ·  PostgreSQL 16            ║
+        ║                                          ║
+        ║   agent_nexus_postgres 容器             ║
+        ║       └─ agent_nexus (别的项目)         ║
+        ║       └─ todo         (我们)            ║
+        ║               └─ Todo 表                ║
+        ╚═════════════════════════════════════════╝</pre>
+
+<h3 id="sec-004">2. 每一层各自的文件</h3>
+
+<h4>2.1 前端 todo-frontend/ · 从 0 开始 · 谁写什么</h4>
+
+<div class="big" style="border-color:#5c2d91;background:#f5f0fa;">
+<strong>关键理解</strong>: <strong>你只写 4-5 个源文件</strong>, 其他都是配置或工具生成. 90% 时间只需要盯着 <code>src/App.tsx</code> 和 <code>src/index.css</code> 两个文件.
+</div>
+
+<h5>你要写的 vs 工具生成的</h5>
+
+<table>
+<tr><th>文件</th><th>谁写</th><th>类比</th></tr>
+<tr><td><code>index.html</code></td><td>✍️ 你</td><td>舞台 (只是空壳)</td></tr>
+<tr><td><code>package.json</code></td><td>✍️ 你 (依赖清单)</td><td>购物清单</td></tr>
+<tr><td><code>tsconfig.json</code></td><td>✍️ 你 (一次不动)</td><td>给 TS 编译器的说明书</td></tr>
+<tr><td><code>vite.config.ts</code></td><td>✍️ 你 (一次不动)</td><td>给 Vite 的说明书</td></tr>
+<tr><td><code>.npmrc</code></td><td>✍️ 你 (公司代理)</td><td>告诉 npm 从哪下依赖</td></tr>
+<tr><td><code>Dockerfile</code></td><td>✍️ 你 (以后部署用)</td><td>打镜像的方法</td></tr>
+<tr><td><code>nginx.conf</code></td><td>✍️ 你 (以后部署用)</td><td>nginx 服务静态文件的配置</td></tr>
+<tr><td><code>.dockerignore</code></td><td>✍️ 你</td><td>打镜像时排除哪些文件</td></tr>
+<tr><td><strong><code>src/main.tsx</code></strong></td><td>✍️ 你</td><td>导演: 把 React 放上舞台</td></tr>
+<tr><td><strong><code>src/App.tsx</code></strong></td><td>✍️ 你 (核心! 90% 时间在这)</td><td>演员本身: Todo 界面 + 逻辑</td></tr>
+<tr><td><strong><code>src/index.css</code></strong></td><td>✍️ 你</td><td>化妆: 界面样式</td></tr>
+<tr><td><code>node_modules/</code></td><td>❌ npm 自动下载</td><td>仓库: 按清单囤的现成库 (~300MB)</td></tr>
+<tr><td><code>package-lock.json</code></td><td>❌ npm 自动生成</td><td>精确版本锁定</td></tr>
+</table>
+
+<h5>从 0 开始一个前端项目的 4 步</h5>
+
+<pre class="flow">
+第 1 步: 生成骨架 (Vite 帮你自动创建初始文件)
+    npm create vite@latest todo-frontend -- --template react-ts
+
+第 2 步: 装依赖 (npm 从网上下 react/vite/axios 到 node_modules/)
+    cd todo-frontend
+    npm install
+
+第 3 步: 启动 dev server (Vite 起在 5173 端口)
+    npm run dev
+
+第 4 步: 改代码 (你 90% 时间做的事)
+    改 src/App.tsx (界面 + 逻辑)
+    改 src/index.css (样式)
+    保存 → 浏览器自动热更新</pre>
+
+<h5>文件之间的关系图</h5>
+
+<pre class="flow">
+package.json  ← 依赖清单
+    │  npm install 读它
+    ▼
+node_modules/ (自动生成)
+    │
+    │
+vite.config.ts  ← Vite 说明书
+    │  npm run dev 读它
+    ▼
+Vite dev server (5173/5174)
+    │  收到浏览器请求
+    ▼
+index.html  ← 页面主入口 (空壳)
+    │  里面 &lt;script src="/src/main.tsx"&gt;
+    ▼
+src/main.tsx  ← 把 React 挂到 #root
+    │  里面 import App from './App'
+    ▼
+src/App.tsx  ← 真正的 Todo 界面 (你 90% 在这)
+    │  里面 import './index.css'
+    ▼
+src/index.css  ← 样式</pre>
+
+<h5>每个文件详细作用</h5>
+
+<table>
+<tr><th>文件</th><th>作用</th><th>什么时候跑到它</th></tr>
+<tr><td><code>package.json</code></td><td>依赖清单 (react/vite/axios) + npm 脚本 (dev/build)</td><td>npm install / npm run dev 时</td></tr>
+<tr><td><code>tsconfig.json</code></td><td>TypeScript 编译规则 (严格程度 / 目标 JS 版本)</td><td>每次 .ts/.tsx 被读时</td></tr>
+<tr><td><code>vite.config.ts</code></td><td>Vite dev server 配置: 端口 5173, <code>/api</code> 代理到 8080</td><td>npm run dev 启动时</td></tr>
+<tr><td><code>index.html</code></td><td>唯一的 HTML, 只有一个空 <code>&lt;div id="root"&gt;</code> 等 React 填充</td><td>浏览器打开 / 时</td></tr>
+<tr><td><code>src/main.tsx</code></td><td>React 应用入口, 把 <code>&lt;App/&gt;</code> 挂到 <code>#root</code></td><td>index.html 加载完自动执行</td></tr>
+<tr><td><code>src/App.tsx</code></td><td>Todo 页面组件. 用 useState 管数据, useEffect 拉数据, axios 调 API</td><td>main.tsx 挂载它时</td></tr>
+<tr><td><code>src/index.css</code></td><td>页面样式 (卡片圆角/按钮颜色/间距)</td><td>main.tsx import 引入</td></tr>
+<tr><td><code>.npmrc</code></td><td>告诉 npm 从公司代理下依赖 <code>packagefeedproxy.microsoft.io</code></td><td>npm install 时</td></tr>
+<tr><td><code>Dockerfile</code></td><td>教 docker 怎么把前端打包成镜像 (npm build + 塞进 nginx)</td><td>本地不用. 上 AKS 时才用</td></tr>
+<tr><td><code>nginx.conf</code></td><td>打镜像后 nginx 服务静态文件的配置 (SPA 路由回退)</td><td>只有生产镜像里才用</td></tr>
+<tr><td><code>.dockerignore</code></td><td>打镜像时哪些文件别复制 (node_modules)</td><td>docker build 时</td></tr>
+</table>
+
+<h5>一次浏览器打开你 Todo 页面 · 完整过程</h5>
+
+<pre class="flow">
+你按 F5, 浏览器请求 http://localhost:5174/
+    │
+    ▼
+Vite dev server 收到
+    读 vite.config.ts (5174, /api 转 8080)
+    │
+    ▼
+返回 index.html
+    浏览器拿到: &lt;div id="root"&gt;&lt;/div&gt; + &lt;script src="/src/main.tsx"&gt;
+    │
+    ▼
+浏览器看到 &lt;script&gt;, 发新请求 GET /src/main.tsx
+    │
+    ▼
+Vite 现场编译 main.tsx: TS → JS, 返回给浏览器
+    │
+    ▼
+浏览器执行, 看到 import App from './App', 发请求 GET /src/App.tsx
+    │
+    ▼
+Vite 编译 App.tsx, 顺便处理:
+  - import react → node_modules/react/
+  - import axios → node_modules/axios/
+  - import './index.css' → 转成 JS 注入 &lt;style&gt;
+    │
+    ▼
+浏览器执行 → 挂载 &lt;App/&gt; → 你看到 Todo 界面
+    │
+    │ App 里 useEffect 触发 axios.get('/api/todos')
+    ▼
+浏览器发 GET http://localhost:5174/api/todos
+    │
+    │ Vite 看到 /api, 查配置, 转发到 8080
+    ▼
+后端 Node.js 处理 → 查 DB → 返回 JSON
+    │
+    ▼
+axios 拿到 → setTodos → 界面渲染</pre>
+
+<h5>Vite / npm 到底怎么找到每个文件的?</h5>
+
+<div class="box">
+上面流程里最神秘的一步是: 你只写 <code>import App from './App'</code>, Vite 怎么知道去哪找? 分 3 种规则:
+</div>
+
+<table>
+<tr><th>你写的 import</th><th>Vite 怎么找</th><th>例子</th></tr>
+<tr><td><code>'./xxx'</code> 或 <code>'../xxx'</code></td><td><strong>相对路径</strong>: 从当前文件所在目录找</td><td><code>./App</code> = src/App.tsx</td></tr>
+<tr><td><code>'包名'</code> 无 <code>/</code> 无 <code>.</code></td><td><strong>npm 包</strong>: 从 <code>node_modules/包名/</code> 找</td><td><code>'react'</code> = node_modules/react/</td></tr>
+<tr><td><code>'包名/子路径'</code></td><td><strong>包内深入</strong>: node_modules 里那个包的子模块</td><td><code>'react-dom/client'</code> = node_modules/react-dom/client.js</td></tr>
+</table>
+
+<h5>后缀自动补全</h5>
+
+<p>写 <code>import App from './App'</code> 不用带后缀. Vite 按顺序试:</p>
+
+<pre class="flow">./App
+  ↓ Vite 依次尝试:
+  ./App.tsx    ← 找到了! 用这个
+  ./App.ts
+  ./App.jsx
+  ./App.js
+  ./App/index.tsx
+  ./App/index.ts</pre>
+
+<h5>npm 包为什么能被找到</h5>
+
+<p>项目根有 <code>node_modules/</code> 是 <code>npm install</code> 自动装的. 打开 <code>node_modules/react/package.json</code>, 里面有:</p>
+
+<pre><code>{
+  "name": "react",
+  "main": "index.js",     ← 告诉 Vite 入口在这
+  "exports": { ... }
+}</code></pre>
+
+<p>Vite 看这个 <code>main</code> 或 <code>exports</code>, 就知道 <code>import 'react'</code> 实际加载哪个文件.</p>
+
+<h5>递归找 · 依赖树</h5>
+
+<pre class="flow">你 main.tsx
+   ├── import App from './App'
+   │     └── Vite 找到 src/App.tsx, 打开
+   │             ├── import { useState } from 'react'
+   │             │     └── 找 node_modules/react/index.js
+   │             ├── import axios from 'axios'
+   │             │     └── 找 node_modules/axios/
+   │             │           └── axios 自己 import 一堆库, 再递归...
+   │             └── (无更多)
+   ├── import 'react-dom/client'
+   │     └── 找 node_modules/react-dom/client.js
+   └── import './index.css'
+         └── 找 src/index.css</pre>
+
+<p>Vite 顺着 import 一路追下去, <strong>组成一棵完整的依赖树</strong>. 最后知道你这个 App 用了哪些文件. 后续启动或打包都用这棵树.</p>
+
+<h5>关键理解 · 3 个魔法支柱</h5>
+
+<div class="find">
+import 能工作靠 3 样东西:
+<ol>
+<li><strong>package.json</strong> — 声明"我要用哪些包"</li>
+<li><strong>node_modules/</strong> — npm install 把包实际下到这里</li>
+<li><strong>Vite (或其他打包器)</strong> — 解析路径 · 找文件 · 编译返回</li>
+</ol>
+三者缺一不可. 删了 node_modules 就跑不了. 重新 <code>npm install</code> 才回来.
+</div>
+
+<h5>你 Todo 项目的实际代码量</h5>
+
+<div class="find">
+你实际打过字的:
+<ul>
+<li><code>index.html</code> — ~15 行 (页面骨架)</li>
+<li><code>vite.config.ts</code> — ~20 行 (端口 + 代理)</li>
+<li><code>package.json</code> — ~30 行 (依赖清单)</li>
+<li><code>tsconfig.json</code> — ~20 行 (TS 配置)</li>
+<li><code>src/main.tsx</code> — ~10 行 (挂载 React)</li>
+<li><strong><code>src/App.tsx</code> — ~150 行 (核心业务)</strong></li>
+<li><code>src/index.css</code> — ~90 行 (样式)</li>
+</ul>
+<strong>合计约 335 行代码</strong>. npm 帮你装了 ~300 MB 现成的库, 上千个文件.<br><br>
+
+<strong>这就是现代前端</strong>: 你只写少数几个源文件, 靠工具生态搭起完整应用.
+</div>
+
+<h5>关键理解 3 条</h5>
+
+<div class="box">
+<ol>
+<li><strong>你只写少数源文件, 其他是配置和工具产物</strong>. 反复改的只有 <code>App.tsx</code> 和 <code>index.css</code>.</li>
+<li><strong>Vite 是中间人</strong>. 你写高级语法 (TS/JSX), Vite 翻译成浏览器懂的 JS. dev 模式<strong>边写边翻</strong>, build 模式<strong>一次全翻</strong>.</li>
+<li><strong>浏览器最终只认 HTML/CSS/JS</strong>. 所有工具都是让你<strong>写起来舒服</strong>, 不是浏览器需要.</li>
+</ol>
+</div>
+
+<h4>2.2 后端 todo-backend/</h4>
+
+<table>
+<tr><th>文件</th><th>作用</th><th>什么时候跑到它</th></tr>
+<tr><td><code>package.json</code></td><td>声明后端依赖 (express, prisma), 启动脚本</td><td>npm 命令时</td></tr>
+<tr><td><code>tsconfig.json</code></td><td>TypeScript 编译规则</td><td>ts-node-dev / tsc 读 <code>.ts</code> 时</td></tr>
+<tr><td><code>src/server.ts</code></td><td>后端主程序. Express 路由 + Prisma 数据库操作 + 优雅退出</td><td><code>npm run dev</code> 启动就跑</td></tr>
+<tr><td><code>prisma/schema.prisma</code></td><td>数据库表结构定义 (Todo 有哪些字段)</td><td><code>npx prisma migrate</code> 时读, 生成 SQL</td></tr>
+<tr><td><code>prisma/migrations/</code></td><td>历史变更 SQL (每次改 schema 生成一个)</td><td>migrate deploy 时按顺序执行</td></tr>
+<tr><td><code>.npmrc</code></td><td>公司 npm 代理</td><td>npm install 时</td></tr>
+<tr><td><code>Dockerfile</code></td><td>打镜像用. 学习期不用</td><td>上 AKS 时</td></tr>
+<tr><td><code>.dockerignore</code></td><td>同上</td><td>docker build 时</td></tr>
+</table>
+
+<h4>2.3 K8s 部署 k8s/</h4>
+
+<p>这些文件<strong>今天不用</strong>, 上 AKS 时才用. 记下每个是干啥:</p>
+
+<table>
+<tr><th>文件</th><th>作用</th></tr>
+<tr><td><code>01-namespace.yaml</code></td><td>建一个隔离环境 (相当于文件夹)</td></tr>
+<tr><td><code>02-configmap.yaml</code></td><td>存非敏感配置 (NODE_ENV 等)</td></tr>
+<tr><td><code>03-secret.yaml</code></td><td>存密码 (DATABASE_URL)</td></tr>
+<tr><td><code>04-postgres.yaml</code></td><td>在 K8s 里跑一个 postgres (StatefulSet + PVC)</td></tr>
+<tr><td><code>05-backend-deployment.yaml</code></td><td>后端: 3 个副本 + 探针 + 资源限制</td></tr>
+<tr><td><code>06-frontend-deployment.yaml</code></td><td>前端: 2 个副本 (nginx 静态服务)</td></tr>
+<tr><td><code>07-ingress.yaml</code></td><td>集群唯一入口, /api → backend, / → frontend</td></tr>
+<tr><td><code>08-hpa.yaml</code></td><td>CPU 到 60% 自动扩容</td></tr>
+<tr><td><code>09-networkpolicy.yaml</code></td><td>只允许 backend 连 postgres, 前端连不上 DB</td></tr>
+</table>
+
+<h4>2.4 根目录</h4>
+
+<table>
+<tr><th>文件</th><th>作用</th></tr>
+<tr><td><code>docker-compose.yml</code></td><td>一键起 3 容器 (本地公司网络下用不了, 留着以后用)</td></tr>
+<tr><td><code>check_env.ps1</code></td><td>环境自检脚本</td></tr>
+<tr><td><code>.gitignore</code></td><td>提交 git 时忽略 node_modules 等</td></tr>
+<tr><td><code>README.md</code></td><td>项目说明</td></tr>
+<tr><td><code>00_learning_map.html</code></td><td>就是你现在看的这份文档</td></tr>
+<tr><td><code>.github/workflows/deploy.yml</code></td><td>推 GitHub 后自动部署到 AKS 的脚本</td></tr>
+</table>
+
+<h3 id="sec-005">3. 一次用户点击, 数据怎么流</h3>
+
+<p>你在浏览器输入内容按"添加"按钮, 后台发生的完整过程:</p>
+
+<pre class="flow">
+[浏览器] 用户点"添加"
+    │
+    │  axios.post('/api/todos', {title: '买菜'})
+    ▼
+[浏览器发 HTTP 请求]
+    POST http://localhost:5173/api/todos
+    Body: {"title":"买菜"}
+    │
+    ▼
+[Vite dev server (端口 5173)]
+    看到 /api 开头, 查 vite.config.ts 的 proxy 规则
+    转发到 http://localhost:8080/api/todos
+    │
+    ▼
+[Node.js 后端 (端口 8080)]
+    server.ts 里的路由:
+      app.post('/api/todos', ...)
+    命中!
+    │
+    │  取 req.body.title
+    │  用 Prisma 建 Todo
+    ▼
+[Prisma Client]
+    翻译成 SQL:
+      INSERT INTO "Todo" (title, done) VALUES ('买菜', false)
+    │
+    ▼
+[PostgreSQL (端口 5432)]
+    写入 todo 库的 Todo 表
+    返回新行 (id, title, done, createdAt, updatedAt)
+    │
+    ▼
+[反向传回]
+    Prisma → server.ts → res.json(todo) → Vite → axios → App.tsx
+    │
+    ▼
+[React setState]
+    setTodos([r.data, ...todos])
+    → 页面重新渲染, 新的 Todo 出现在列表最上面
+</pre>
+
+<h3 id="sec-006">4. 一图看懂技术栈</h3>
+
+<pre class="flow">
+                    ┌─── 用户 ───┐
+                    │            │
+                Web 浏览器 (Chrome)
+                    │
+    ────────────────┼──────────── 显示层 (你眼睛能看的)
+                    │
+             React 组件 (App.tsx)
+                    │
+             axios (HTTP 客户端)
+                    │
+    ────────────────┼──────────── 前端层 (跑在你机器上, 端口 5173)
+                    │
+             Vite (dev server)
+                    │
+    ────────────────┼──────────── 应用层 (跑在你机器上, 端口 8080)
+                    │
+             Express (HTTP server)
+                    │
+             Node.js 运行时
+                    │
+             Prisma (ORM)
+                    │
+    ────────────────┼──────────── 数据层 (docker 容器, 端口 5432)
+                    │
+             PostgreSQL 16
+                    │
+             磁盘 (数据存这里)
+</pre>
+
+<div class="find">
+<strong>关键理解: 每一层都可以独立换</strong>
+<ul>
+<li>浏览器换 Firefox → 全都不变</li>
+<li>React 换 Vue → 只改前端</li>
+<li>Node 换 Python → 只改后端 (但要保持 API 契约 <code>/api/todos</code>)</li>
+<li>PostgreSQL 换 MySQL → 只改 <code>schema.prisma</code> + <code>DATABASE_URL</code></li>
+</ul>
+<strong>各层之间靠"契约"通信</strong>: 前后端靠 <strong>HTTP + JSON</strong>, 后端和数据库靠 <strong>SQL</strong>. 契约不变, 底层随便换.
+</div>
+
+<h3 id="sec-007">5. Todo App 涉及的技术总表</h3>
+
+<table>
+<tr><th>技术</th><th>是什么</th><th>在这个项目里做什么</th></tr>
+<tr><td><strong>HTML</strong></td><td>网页结构标记</td><td><code>index.html</code> 一个空壳</td></tr>
+<tr><td><strong>CSS</strong></td><td>样式</td><td><code>index.css</code> 让界面好看</td></tr>
+<tr><td><strong>JavaScript / TypeScript</strong></td><td>浏览器和服务器都能跑的语言</td><td>前后端全用</td></tr>
+<tr><td><strong>React</strong></td><td>前端组件框架</td><td><code>App.tsx</code> 写界面组件</td></tr>
+<tr><td><strong>Vite</strong></td><td>前端打包工具 + dev server</td><td>5173 端口跑, 编译 TSX, 转发 /api</td></tr>
+<tr><td><strong>axios</strong></td><td>HTTP 客户端库</td><td>前端调后端时用</td></tr>
+<tr><td><strong>Node.js</strong></td><td>JavaScript 服务器运行时</td><td>跑 server.ts</td></tr>
+<tr><td><strong>Express</strong></td><td>Node.js HTTP 框架</td><td>解析路由, 处理请求</td></tr>
+<tr><td><strong>Prisma</strong></td><td>ORM (对象关系映射)</td><td>用代码代替 SQL 操作数据库</td></tr>
+<tr><td><strong>PostgreSQL</strong></td><td>关系型数据库</td><td>持久化存 Todo 数据</td></tr>
+<tr><td><strong>Docker</strong></td><td>容器化工具</td><td>本次只用来跑 postgres</td></tr>
+<tr><td><strong>npm</strong></td><td>Node.js 包管理器</td><td>装依赖, 跑脚本</td></tr>
+</table>
+
+<h3 id="sec-008">6. React 到底是什么</h3>
+
+<div class="big" style="border-color:#5c2d91;background:#f5f0fa;">
+一句话: <strong>你告诉它"数据长这样", 它自动帮你把网页画出来; 数据变了, 它自动更新页面.</strong>
+</div>
+
+<h4>6.1 传统写网页 vs React</h4>
+
+<p><strong>2010 年 jQuery 时代</strong>, 你要手动操作 HTML:</p>
+
+<pre><code>// 加一个 todo 到列表
+$('#todo-list').append('&lt;li&gt;买菜&lt;/li&gt;');
+
+// 用户点删除
+$('.delete').click(function() {
+  $(this).parent().remove();
+});</code></pre>
+
+<p>麻烦, 容易漏, 界面复杂了就写不动.</p>
+
+<p><strong>React 时代</strong>, 你只描述"页面应该长成什么样":</p>
+
+<pre><code>function App() {
+  const [todos, setTodos] = useState(['买菜', '写作业']);
+
+  return (
+    &lt;ul&gt;
+      {todos.map(t =&gt; &lt;li&gt;{t}&lt;/li&gt;)}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+
+<p>你只管 <code>todos</code> 数组, React 自动更新页面. 数组变了 → 页面自动变.</p>
+
+<h4>6.2 React 三个核心概念</h4>
+
+<table>
+<tr><th>概念</th><th>你项目里的例子</th><th>干嘛的</th></tr>
+<tr><td><strong>组件 (Component)</strong></td><td><code>function App() { ... }</code></td><td>一个可复用的界面块</td></tr>
+<tr><td><strong>状态 (State)</strong></td><td><code>const [todos, setTodos] = useState([])</code></td><td>存变化的数据</td></tr>
+<tr><td><strong>JSX</strong></td><td><code>&lt;button onClick={add}&gt;添加&lt;/button&gt;</code></td><td>类 HTML 语法写界面</td></tr>
+</table>
+
+<h4>6.3 React 内部到底做了什么</h4>
+
+<pre class="flow">
+你写: 数据 + 描述 (JSX)
+       │
+       ▼
+React 库计算: "现在页面该长啥样?"
+       │
+       ▼
+数据变了 → React 对比新旧 → 只改变化的那部分 DOM
+       │
+       ▼
+浏览器: 你看到界面更新</pre>
+
+<div class="find">
+关键: 你不用手动 <code>document.getElementById</code> 找元素改内容, React 全包办.<br><br>
+
+<strong>类比</strong>:
+<ul>
+<li>jQuery = 你自己搬砖 (手动改 DOM)</li>
+<li>React = 你画蓝图, 工人帮你改 (你描述数据, React 改 DOM)</li>
+</ul>
+</div>
+
+<h4>6.4 你项目里最简 React 例子</h4>
+
+<pre><code>const [input, setInput] = useState('');
+// input 是当前状态, setInput 是"改它并让页面重画"
+
+&lt;input value={input} onChange={e =&gt; setInput(e.target.value)} /&gt;
+// 用户在输入框打字
+//   → 触发 onChange
+//   → 调 setInput
+//   → input 变了
+//   → 输入框显示新值</code></pre>
+
+<p>这就是 React 核心: <strong>数据和界面双向绑定</strong>, 你不用管 DOM, 只管数据.</p>
+
+<h4>6.5 用途和竞争对手</h4>
+
+<div class="box">
+Facebook 2013 年开源. 因为 Facebook 首页几十个组件同时更新 (消息/动态/通知), jQuery 那套改到崩溃, 就自己造了 React.<br><br>
+
+<strong>现在谁在用</strong>: Instagram / Netflix / Airbnb / 微软 Teams / Discord ...<br>
+<strong>竞争对手</strong>: Vue (中国流行) · Angular (Google, 企业) · Svelte (新秀).<br>
+<strong>React 优势</strong>: 生态最大, 招人容易, 组件库最多.
+</div>
+
+<h4>6.6 反直觉的事实 · 为什么 index.html 只写一次</h4>
+
+<div class="big" style="border-color:#5c2d91;background:#f5f0fa;">
+<strong>React 项目的 index.html 一辈子只写一次</strong>. 所有界面 (按钮/列表/输入框/导航/弹窗/动画) 全靠 JavaScript 动态生成. 你 90% 时间只改 <code>App.tsx</code>.
+</div>
+
+<h5>传统网页 vs React 的对比</h5>
+
+<p><strong>传统网页 (jQuery / PHP / 早期)</strong>:</p>
+<pre><code>&lt;!-- 你要什么就在 HTML 里写什么 --&gt;
+&lt;h1&gt;标题&lt;/h1&gt;
+&lt;ul&gt;
+  &lt;li&gt;买菜&lt;/li&gt;
+  &lt;li&gt;写作业&lt;/li&gt;
+&lt;/ul&gt;
+&lt;button&gt;添加&lt;/button&gt;</code></pre>
+
+<p>改内容 = 改 HTML.</p>
+
+<p><strong>React 网页</strong>:</p>
+
+<p>HTML 就一个空 div:</p>
+<pre><code>&lt;div id="root"&gt;&lt;/div&gt;</code></pre>
+
+<p>界面全在 JS 里:</p>
+<pre><code>function App() {
+  const [todos] = useState(['买菜', '写作业']);
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;标题&lt;/h1&gt;
+      &lt;ul&gt;{todos.map(t =&gt; &lt;li&gt;{t}&gt;{t}&lt;/li&gt;)}&lt;/ul&gt;
+      &lt;button&gt;添加&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+<p><strong>运行时</strong>, React 拿到这段 JSX, 动态生成 DOM 塞进 <code>&lt;div id="root"&gt;</code>.</p>
+
+<h5>你按 F12 看到的证据</h5>
+
+<p>浏览器打开你 Todo App → F12 → Elements 标签, 会看到:</p>
+
+<pre><code>&lt;div id="root"&gt;
+  &lt;main&gt;
+    &lt;h1&gt;📝 Todo&lt;/h1&gt;
+    &lt;div class="new"&gt;
+      &lt;input placeholder="今天要做什么?"&gt;
+      &lt;button&gt;添加&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;input type="checkbox"&gt;&lt;span&gt;买菜&lt;/span&gt;&lt;button&gt;删除&lt;/button&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/main&gt;
+&lt;/div&gt;</code></pre>
+
+<div class="find">
+<strong>关键</strong>: 这些 HTML <strong>不在你的 index.html 源码里</strong>. 是 React 运行时动态塞进 <code>#root</code> 的.<br>
+所以你 <code>index.html</code> 永远不用改.
+</div>
+
+<h5>你 90% 时间在改什么</h5>
+
+<table>
+<tr><th>你要改什么</th><th>改哪个文件</th></tr>
+<tr><td>加一个新按钮 / 新功能</td><td><code>App.tsx</code></td></tr>
+<tr><td>改标题文字</td><td><code>App.tsx</code></td></tr>
+<tr><td>加"清空已完成"</td><td><code>App.tsx</code></td></tr>
+<tr><td>改按钮颜色 / 字体</td><td><code>index.css</code></td></tr>
+<tr><td>加新页面</td><td>新建 <code>XxxPage.tsx</code></td></tr>
+<tr><td>加接口调用</td><td><code>App.tsx</code></td></tr>
+<tr><td>加加载动画</td><td><code>App.tsx</code></td></tr>
+<tr><td>配置 / 依赖 / HTML 入口</td><td>❌ 基本不动</td></tr>
+</table>
+
+<h5>传统 HTML 网站 vs React 单页应用</h5>
+
+<pre class="flow">
+传统 (jQuery / PHP):
+   index.html      100 行 (实际内容)
+   about.html      80 行
+   contact.html    60 行
+   script.js       操作 DOM 的代码
+   → 每加一个页面就多一个 HTML 文件
+   → 改内容改 HTML
+   → 切换页面要完整刷新
+
+React SPA (Single Page Application 单页应用):
+   index.html          15 行 (空壳)
+   src/App.tsx         主界面 + 路由
+   src/pages/Home.tsx
+   src/pages/About.tsx
+   src/pages/Contact.tsx
+   → 只有一个 HTML
+   → 切页面不刷新, React 换渲染的组件
+   → 用户体验像 App</pre>
+
+<h5>你今天要理解的 React 核心 4 点</h5>
+
+<div class="box">
+<strong>1. HTML 只是"起点"</strong> — 像地基, 只挖一次. 房子 (内容) 由 React 用 JS 一层层盖.<br><br>
+
+<strong>2. 组件 = 可复用的 UI 块</strong> — <code>App.tsx</code> 里的 <code>App</code> 就是一个组件. 以后拆成:
+<pre>App.tsx        (总容器)
+├── Header.tsx    (导航栏)
+├── TodoList.tsx  (列表)
+├── TodoItem.tsx  (单条, 重复 N 次)
+└── AddForm.tsx   (输入框)</pre>
+每个 <code>.tsx</code> 一个组件, 可以在别处复用.<br><br>
+
+<strong>3. 数据驱动界面</strong> — 你只管数据 (<code>useState</code> 里的 <code>todos</code> 数组), 界面自动跟着变. 不用手动 <code>document.querySelector('.list').innerHTML = ...</code>.<br><br>
+
+<strong>4. 一切通过 <code>&lt;div id="root"&gt;</code></strong> — 你在 <code>index.html</code> 唯一做的事: 留一个空的挂载点. 剩下 React 全接管.
+</div>
+
+<h5>三个文件重要程度对比</h5>
+
+<table>
+<tr><th>文件</th><th>行数</th><th>改动频率</th><th>说明</th></tr>
+<tr><td><code>index.html</code></td><td>15 行</td><td>几年不改</td><td>空壳, 只留一个 <code>&lt;div id="root"&gt;</code></td></tr>
+<tr><td><code>src/main.tsx</code></td><td>10 行</td><td>一辈子只写一次</td><td>只是 <code>createRoot(...).render(&lt;App /&gt;)</code></td></tr>
+<tr><td><code>src/App.tsx</code></td><td>150+ 行</td><td>你天天改</td><td>所有业务代码</td></tr>
+<tr><td><code>src/index.css</code></td><td>90 行</td><td>偶尔改</td><td>样式微调</td></tr>
+</table>
+
+<div class="find">
+<strong>重要程度</strong>: App.tsx &gt;&gt; index.css &gt; 其他所有<br><br>
+<strong>React 项目实际工作 = 拆组件 + 写组件 + 调状态</strong>, 几乎全在 <code>.tsx</code> 文件里.
+</div>
+
+<h5>一句话总结</h5>
+
+<div class="big" style="border-color:#107c10;background:#e6f7e6;">
+<ul>
+<li><strong>index.html</strong> = 一辈子写一次的空壳</li>
+<li><strong>main.tsx</strong> = 一辈子写一次的挂载代码</li>
+<li><strong>App.tsx</strong> = 你天天改的核心</li>
+<li><strong>index.css</strong> = 偶尔改的样式</li>
+<li><strong>配置文件</strong> = 项目初始化时一次性写好</li>
+</ul>
+</div>
+
+<h4>6.7 react / react-dom / axios · 三者关系 + 怎么串到 main.tsx / Vite</h4>
+
+<div class="big" style="border-color:#5c2d91;background:#f5f0fa;">
+一句话: <strong>三者互不认识, 是你的代码把它们组合起来</strong>. react 是大脑, react-dom 是浏览器手臂, axios 是独立打工人.
+</div>
+
+<h5>三个包各自干什么</h5>
+
+<table>
+<tr><th>包</th><th>角色</th><th>提供什么</th><th>关键理解</th></tr>
+<tr><td><code>react</code></td><td>大脑 (算界面)</td><td>useState / useEffect / 组件系统 / 虚拟 DOM 计算</td><td>不知道浏览器存在, 只算"界面应该长啥样"</td></tr>
+<tr><td><code>react-dom</code></td><td>浏览器手臂</td><td>createRoot / 挂载真实 DOM / 处理浏览器事件</td><td>专门把 react 的结果变成浏览器 DOM. 手机 App 换 react-native</td></tr>
+<tr><td><code>axios</code></td><td>独立打工人</td><td>发 HTTP 请求 / 解析 JSON</td><td>跟 React 无关. 纯 Node / Vue 项目也能用</td></tr>
+</table>
+
+<h5>一图看清三者关系</h5>
+
+<pre class="flow">┌──────────────────────────────────────────────────────┐
+│                                                        │
+│   react (核心, 平台无关)                              │
+│      │                                                 │
+│      │ "组件应该长啥样"  (虚拟 DOM)                   │
+│      ▼                                                 │
+│   react-dom (浏览器专用手臂)                          │
+│      │                                                 │
+│      │ 把虚拟 DOM 变成真实 DOM                        │
+│      ▼                                                 │
+│   浏览器 DOM (你眼睛看到的界面)                       │
+│                                                        │
+│                                                        │
+│   axios (独立打工人, 跟 React 无关)                   │
+│      │                                                 │
+│      │ 发 HTTP 请求                                   │
+│      ▼                                                 │
+│   后端 API                                            │
+│                                                        │
+└──────────────────────────────────────────────────────┘
+
+App.tsx (你写的) 同时使用 react + axios,
+用 react-dom 把结果挂到浏览器</pre>
+
+<h5>你项目里三者怎么串起来</h5>
+
+<p><strong>main.tsx 用 react-dom</strong> (只在这里挂载一次):</p>
+
+<pre><code>import { StrictMode } from 'react';                    // 从 react
+import { createRoot } from 'react-dom/client';         // 从 react-dom
+import App from './App';                                // 你自己的组件
+
+createRoot(document.getElementById('root')!).render(
+  &lt;StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/StrictMode&gt;
+);</code></pre>
+
+<p><strong>App.tsx 用 react + axios</strong> (业务代码在这里):</p>
+
+<pre><code>import { useState, useEffect } from 'react';   // react 提供状态
+import axios from 'axios';                      // axios 发请求
+
+function App() {
+  const [todos, setTodos] = useState([]);       // react 的 hook
+
+  useEffect(() =&gt; {                             // react 的 hook
+    axios.get('/api/todos')                     // axios 发请求
+      .then(r =&gt; setTodos(r.data));             // react 更新状态
+  }, []);
+
+  return &lt;ul&gt;{todos.map(t =&gt; &lt;li&gt;{t.title}&lt;/li&gt;)}&lt;/ul&gt;;
+}</code></pre>
+
+<div class="find">
+<strong>关键</strong>: App.tsx 里没有 react-dom. react-dom 只在 main.tsx 用一次挂载, 之后 react 内部自己管.
+</div>
+
+<h5>完整链条 · 从你按 F5 到看到界面</h5>
+
+<pre class="flow">你按 F5, 浏览器请求 http://localhost:5173/
+                    │
+                    ▼
+Vite 返回 index.html (含 &lt;script src="/src/main.tsx"&gt;)
+                    │
+                    ▼
+浏览器请求 /src/main.tsx
+                    │
+                    ▼
+Vite 编译 main.tsx (TSX → JS), 处理 import:
+  ├─ 'react'                → 编译 node_modules/react/
+  ├─ 'react-dom/client'     → 编译 node_modules/react-dom/client
+  └─ './App'                → 编译 src/App.tsx
+                              │
+                              ▼
+                       编译 App.tsx, 又处理 import:
+                              ├─ 'react'  (已编译, 复用)
+                              └─ 'axios'  → 编译 node_modules/axios/
+                    │
+                    ▼
+浏览器执行 main.tsx:
+  createRoot(#root).render(&lt;App/&gt;)
+        │
+        │ react-dom: 收到 &lt;App/&gt;, 调用 App() 得到 JSX
+        │            生成真实 DOM 元素塞到 #root
+        ▼
+App 组件挂载完成
+  useEffect 触发 → axios.get('/api/todos')
+        │
+        │ Vite 拦截 /api → 转发到 8080
+        ▼
+后端返回 JSON
+        │
+        ▼
+axios 把 JSON 传给 App → setTodos([...])
+        │
+        │ react: 检测到状态变了, 重新调 App() 得到新 JSX
+        │        对比新旧, 算出差异, 通知 react-dom 更新 DOM
+        ▼
+你看到 Todo 列表出现</pre>
+
+<h5>Vite 跟三者的关系</h5>
+
+<pre class="flow">Vite (在你机器上的 dev server)
+   │
+   │ 负责: 编译 TSX/TS · 解析 import · 提供 HTTP · HMR
+   │
+   ├── 帮浏览器加载 react (从 node_modules/react/)
+   ├── 帮浏览器加载 react-dom (从 node_modules/react-dom/)
+   ├── 帮浏览器加载 axios (从 node_modules/axios/)
+   └── 帮浏览器加载 你的 App.tsx (现场编译成 JS)
+
+浏览器
+   └── 执行 Vite 发过来的 JS, 三个库 + App 一起跑</pre>
+
+<div class="find">
+Vite 是"中介": 它自己不管三个库是什么, 只负责<strong>编译 + 提供文件给浏览器</strong>. 三个库对 Vite 没依赖. 你可以把 Vite 换成 webpack / esbuild / rspack, 三个库依然一样用.
+</div>
+
+<h5>为什么 react 和 react-dom 要分开</h5>
+
+<div class="box">
+<strong>因为要跨平台</strong>:
+<ul>
+<li>浏览器 → 用 <code>react-dom</code></li>
+<li>手机 (iOS/Android) → 用 <code>react-native</code></li>
+<li>命令行 UI → 用 <code>ink</code></li>
+<li>PDF 生成 → 用 <code>react-pdf</code></li>
+</ul>
+核心 <code>react</code> 只做"算界面", 不同环境用不同"渲染器". 这是 React 生态的核心设计.
+</div>
+
+<h5>类比 · 写小说</h5>
+
+<table>
+<tr><th>概念</th><th>类比</th></tr>
+<tr><td>react</td><td>小说家 (写故事)</td></tr>
+<tr><td>react-dom</td><td>印刷厂 (把小说印成纸质书给读者)</td></tr>
+<tr><td>react-native</td><td>电影公司 (把小说改编成电影)</td></tr>
+<tr><td>axios</td><td>独立资料员 (帮小说家查资料, 跟印刷厂无关)</td></tr>
+<tr><td>App.tsx</td><td>具体的一本小说</td></tr>
+<tr><td>main.tsx</td><td>开场 (用印刷厂把小说印出来给读者)</td></tr>
+<tr><td>Vite</td><td>出版流程调度员 (帮所有人协调)</td></tr>
+<tr><td>浏览器</td><td>读者</td></tr>
+</table>
+
+<div class="big" style="border-color:#107c10;background:#e6f7e6;">
+<strong>浓缩一句</strong>:
+<ul>
+<li><strong>react</strong> = 大脑 (算界面)</li>
+<li><strong>react-dom</strong> = 手 (把界面画到浏览器上)</li>
+<li><strong>axios</strong> = 秘书 (发请求拿数据)</li>
+<li><strong>App.tsx</strong> = 你写的剧本 (组合三个工具)</li>
+<li><strong>main.tsx</strong> = 开场 (用 react-dom 挂载 App)</li>
+<li><strong>Vite</strong> = 舞台工人 (把上面所有东西打包送到浏览器)</li>
+</ul>
+它们互不依赖, 是你的代码把它们串起来.
+</div>
+
+<h3 id="sec-009">7. HTTP 请求到底是什么 · 前端为什么要"请求后端"</h3>
+
+<div class="big" style="border-color:#5c2d91;background:#f5f0fa;">
+一句话: <strong>"请求"就是浏览器问后端要东西, 后端把东西给它.</strong>
+</div>
+
+<h4>7.1 类比 · 点外卖</h4>
+
+<table>
+<tr><th>现实</th><th>网页</th></tr>
+<tr><td>你打电话给外卖店</td><td>浏览器发请求</td></tr>
+<tr><td>"给我一份宫保鸡丁"</td><td>GET /api/todos</td></tr>
+<tr><td>店家做好送来</td><td>后端返回数据</td></tr>
+<tr><td>你收到饭</td><td>浏览器拿到数据, React 显示到界面</td></tr>
+</table>
+
+<div class="find">
+"请求" = 浏览器主动<strong>问后端要东西的动作</strong>. 后端给什么, 界面就显示什么.
+</div>
+
+<h4>7.2 为什么必须要请求后端</h4>
+
+<p>因为<strong>数据不在浏览器里, 在服务器和数据库里</strong>. 想想 Todo App:</p>
+
+<ul>
+<li>你昨天加的 "买菜", 存在哪? → 服务器的数据库里 (PostgreSQL)</li>
+<li>浏览器能直接读数据库吗? → 不能, 也不该能 (安全)</li>
+<li>所以浏览器要<strong>问后端</strong>: "把我所有 Todo 给我"</li>
+<li>后端从数据库读出来, 用 JSON 打包返回</li>
+<li>浏览器拿到 JSON, React 渲染到界面</li>
+</ul>
+
+<h4>7.3 请求 5 种最常见方法</h4>
+
+<table>
+<tr><th>方法</th><th>意思</th><th>Todo App 里的例子</th><th>类比</th></tr>
+<tr><td><strong>GET</strong></td><td>拿数据</td><td>拉 Todo 列表</td><td>去外卖店<strong>看菜单</strong></td></tr>
+<tr><td><strong>POST</strong></td><td>新建</td><td>加一个 Todo</td><td><strong>下新订单</strong></td></tr>
+<tr><td><strong>PATCH</strong></td><td>部分更新</td><td>勾选 Todo (改 done 字段)</td><td>改订单里的<strong>一个菜</strong></td></tr>
+<tr><td><strong>PUT</strong></td><td>整体替换</td><td>换整个 Todo (不常用)</td><td>整单<strong>推翻重下</strong></td></tr>
+<tr><td><strong>DELETE</strong></td><td>删除</td><td>删掉 Todo</td><td><strong>取消订单</strong></td></tr>
+</table>
+
+<h4>7.4 一次完整请求包含什么</h4>
+
+<pre class="flow">
+POST /api/todos                 ← 1. 方法 + 路径
+Host: localhost:8080            ← 2. 请求头 (元数据)
+Content-Type: application/json
+Authorization: Bearer xxx
+
+{"title": "买菜"}                ← 3. 请求体 (要传给后端的数据)
+                                    4. 响应回来 (后端返回的东西)</pre>
+
+<h4>7.5 你 Todo App 里的完整请求循环</h4>
+
+<pre class="flow">
+[浏览器 Chrome]
+你点"添加"按钮
+    │
+    │  axios.post('/api/todos', {title:'买菜'})
+    ▼
+[发出 HTTP 请求]
+    POST http://localhost:5173/api/todos
+    Content-Type: application/json
+    Body: {"title":"买菜"}
+    │
+    ▼ (Vite 帮转发到 8080)
+[后端 8080]
+    server.ts 里:
+      app.post('/api/todos', ...)
+      从 req.body 拿到 {title:'买菜'}
+      调 prisma.todo.create()
+    │
+    ▼
+[数据库 PostgreSQL]
+    INSERT INTO Todo (title, done) VALUES ('买菜', false)
+    返回: {id:5, title:'买菜', done:false, createdAt:...}
+    │
+    ▼
+[后端返回响应]
+    HTTP/1.1 201 Created
+    Body: {"id":5, "title":"买菜", ...}
+    │
+    ▼
+[axios 拿到响应]
+    r.data = {id:5, title:'买菜', ...}
+    │
+    ▼
+[React 更新状态]
+    setTodos([r.data, ...todos])
+    │
+    ▼
+[界面自动重新渲染]
+你在页面看到"买菜"出现</pre>
+
+<h4>7.6 打开 Chrome DevTools 亲眼看</h4>
+
+<div class="find">
+<ol>
+<li>浏览器打开 <code>http://localhost:5173</code></li>
+<li>按 <kbd>F12</kbd> → 选 <strong>Network</strong> 标签</li>
+<li>刷新页面, 看到一堆请求列表</li>
+<li>找到 <code>/api/todos</code> 一行, 点它</li>
+<li>右侧能看到:
+    <ul>
+        <li>Headers - 请求和响应的头信息</li>
+        <li>Payload - 你发的数据</li>
+        <li>Response - 后端返回的 JSON</li>
+    </ul>
+</li>
+<li>加一个 Todo, Network 会新增一行 <code>POST /api/todos</code></li>
+</ol>
+这是<strong>最直观的调试方式</strong>. 排查"为什么界面不更新" 90% 的问题看 Network 就能找到.
+</div>
+
+<div class="box">
+<strong>关键理解</strong>: 前端只是"皮", 真正的数据都在后端. 前端 = 界面, 后端 = 数据管家, 数据库 = 保险柜.
+</div>
+
+<h3 id="sec-010">8. Vite / npm / Express / Prisma 都是"中间人"</h3>
+
+<div class="find">
+初学时经常把这些搞混. 用一句话说清:
+<ul>
+<li><strong>Vite</strong> = 前端开发脚手架. 相当于"给你的 TSX 代码搭一个能跑的舞台". 生产环境不用它.</li>
+<li><strong>npm</strong> = 依赖仓库管理器. 相当于"帮你从网上下载别人写好的库".</li>
+<li><strong>Express</strong> = 后端 HTTP 库. 相当于"让 Node.js 会处理 HTTP 请求".</li>
+<li><strong>Prisma</strong> = 数据库操作库. 相当于"你写 JS 对象, 它翻译成 SQL".</li>
+</ul>
+它们都不是必须. 你也可以用<strong>纯 Node.js + fetch + 手写 SQL</strong> 实现同样功能, 只是更麻烦.
+</div>
+
+<h3 id="sec-011">9. Dockerfile 构建思路 · 怎么写一个 Dockerfile</h3>
+
+<div class="big" style="border-color:#5c2d91;background:#f5f0fa;">
+一句话: <strong>Dockerfile 是一份"教 docker 一步步建镜像的说明书"</strong>. 从一个基础环境开始, 一层层塞东西, 最后告诉它启动时跑什么.
+</div>
+
+<h4>9.1 四个核心思维</h4>
+
+<div class="find">
+<strong>思维 1 · 每一行 = 一层</strong><br>
+Dockerfile 每条命令生成一个只读层. 改一行只重建那层往下的, 前面缓存复用. 所以顺序有讲究.
+</div>
+
+<div class="find">
+<strong>思维 2 · 先复制不变的, 再复制会变的</strong>
+<pre><code>COPY package*.json ./    # 依赖清单很少变
+RUN npm install           # 慢, 但依赖不变时缓存命中, 秒过
+COPY . .                  # 你的代码, 天天变
+RUN npm run build         # 只有代码变化时重新跑</code></pre>
+如果把 <code>COPY . .</code> 放前面, 改任何一行代码都要<strong>重新 npm install</strong> (10 分钟). 放后面, 改代码只重跑几秒的 build.
+</div>
+
+<div class="find">
+<strong>思维 3 · 多阶段构建 = 装修完扔工具</strong><br>
+你写代码需要一堆构建工具 (node / npm / TypeScript / vite), 但<strong>跑生产不需要</strong>. 多阶段: 一个阶段构建, 另一个阶段只留产物.
+<pre><code># ── 阶段 1: 构建 (临时环境, 用完丢) ──
+FROM node:20-alpine AS build
+COPY . .
+RUN npm install && npm run build
+# 结果: /app/dist/ 里有编译好的静态文件
+
+# ── 阶段 2: 运行 (最终镜像, 只留必要的) ──
+FROM nginx:1.27-alpine
+COPY --from=build /app/dist /usr/share/nginx/html
+# 只把 dist 拷过来, node/npm 全不要</code></pre>
+镜像大小对比:
+<ul>
+<li>单阶段 (含 node): <strong>1 GB+</strong></li>
+<li>多阶段 (只 nginx): <strong>50 MB</strong></li>
+</ul>
+</div>
+
+<div class="find">
+<strong>思维 4 · 最小原则</strong>
+<ul>
+<li>用 alpine (迷你 Linux, 5MB) 不用 ubuntu (80MB)</li>
+<li>不装无用工具</li>
+<li>用 <code>.dockerignore</code> 排除 <code>node_modules/</code> 别 COPY 进去</li>
+</ul>
+</div>
+
+<h4>9.2 你项目的前端 Dockerfile 逐行拆解</h4>
+
+<pre><code># ── 阶段 1: 用 Node 环境把 TSX 打包成静态文件 ──
+FROM node:20-alpine AS build
+# 起点: 装了 Node.js 20 的迷你 Linux
+
+WORKDIR /app
+# 后面所有命令的工作目录 = /app (相当于 cd /app)
+
+ARG VITE_API_URL=""
+ENV VITE_API_URL=$VITE_API_URL
+# 构建时能传入的变量, 决定前端连哪个后端 URL
+
+COPY package*.json .npmrc ./
+# 只拷依赖清单进去 (放在 npm install 前, 利用缓存)
+
+RUN npm install
+# 装依赖 (慢, 但只要 package.json 不变, 下次构建这一层秒过)
+
+COPY . .
+# 现在才拷全部源代码
+
+RUN npm run build
+# 触发 vite build, 生成 dist/ 目录
+
+# ── 阶段 2: 最终镜像, 只有 nginx + 打包结果 ──
+FROM nginx:1.27-alpine
+# 从 nginx 官方镜像重新开始 (前面的 build 阶段丢弃)
+
+COPY --from=build /app/dist /usr/share/nginx/html
+# 从 build 阶段的 /app/dist/ 拷到 nginx 服务目录
+
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+# 你写的 nginx 配置 (SPA 路由回退)
+
+EXPOSE 80
+# 告诉别人这镜像监听 80 端口 (仅文档作用)
+# nginx 默认 CMD 就是 nginx -g 'daemon off;'</code></pre>
+
+<div class="find">
+<strong>最终镜像</strong>: nginx + 你的几个静态文件, <strong>约 45MB</strong>. 用户浏览器打开就是从这个 nginx 拿文件.
+</div>
+
+<h4>9.3 后端 Dockerfile 逐行拆解</h4>
+
+<pre><code># ── 阶段 1: 编译 TypeScript ──
+FROM node:20-alpine AS build
+WORKDIR /app
+
+COPY package*.json .npmrc ./
+RUN npm install
+# 含 dev 依赖 (typescript / ts-node-dev), 编译时要用
+
+COPY . .
+RUN npx prisma generate    # 生成 Prisma Client
+RUN npm run build           # tsc 编译 .ts → .js 到 dist/
+
+# ── 阶段 2: 运行 (更小) ──
+FROM node:20-alpine
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install --omit=dev && npm cache clean --force
+# 只装生产依赖, 跳过 typescript 等 dev 工具
+# 清 npm 缓存, 再省几十 MB
+
+COPY --from=build /app/dist ./dist
+COPY --from=build /app/node_modules/.prisma ./node_modules/.prisma
+COPY --from=build /app/node_modules/@prisma ./node_modules/@prisma
+COPY --from=build /app/prisma ./prisma
+# 只把编译产物 + Prisma 生成物拷过来
+
+USER node
+# 不用 root 跑 (安全)
+
+EXPOSE 8080
+
+CMD ["sh", "-c", "npx prisma migrate deploy && node dist/server.js"]
+# 启动时: 先跑数据库迁移, 再启服务</code></pre>
+
+<div class="find">
+<strong>最终镜像</strong>: Node + 编译后 JS + 生产依赖, <strong>约 200MB</strong>. 比前端大, 因为要带 Node 运行时和 npm 包.
+</div>
+
+<h4>9.4 写 Dockerfile 时问自己的 6 个问题</h4>
+
+<table>
+<tr><th>#</th><th>问题</th><th>你项目里的答案</th></tr>
+<tr><td>1</td><td>应用 <strong>运行时</strong> 需要什么</td><td>前端: nginx + 静态文件<br>后端: Node + 编译后 JS</td></tr>
+<tr><td>2</td><td><strong>构建时</strong> 需要什么额外工具</td><td>前端: node/npm/vite<br>后端: node/npm/tsc/prisma</td></tr>
+<tr><td>3</td><td>基础镜像选什么</td><td>alpine 版最小</td></tr>
+<tr><td>4</td><td>哪些步骤慢, 怎么利用缓存</td><td>package.json 先拷, 源码后拷</td></tr>
+<tr><td>5</td><td>运行时能不能不带构建工具 (多阶段)</td><td>前端: 换 nginx / 后端: 只留 node</td></tr>
+<tr><td>6</td><td>启动命令是什么</td><td>前端: nginx / 后端: node dist/server.js</td></tr>
+</table>
+
+<h4>9.5 常见 4 个陷阱</h4>
+
+<table>
+<tr><th>陷阱</th><th>症状</th><th>修法</th></tr>
+<tr><td>把 node_modules 拷进容器</td><td>镜像巨大, 而且是你机器上的版本, 可能与容器 Linux 不兼容</td><td>加 <code>.dockerignore</code> 排除</td></tr>
+<tr><td>顺序错缓存失效</td><td>改一行代码就要重装依赖, 10 分钟</td><td>package.json 先拷, npm install 完再拷源码</td></tr>
+<tr><td>root 跑应用</td><td>安全风险: 容器逃逸后是 root</td><td><code>USER node</code> (node 镜像自带非 root 用户)</td></tr>
+<tr><td>单阶段构建</td><td>镜像 1GB+, 含所有构建工具</td><td>多阶段, 最终阶段只留必要</td></tr>
+</table>
+
+<h4>9.6 Dockerfile 常见指令速查</h4>
+
+<table>
+<tr><th>指令</th><th>干什么</th></tr>
+<tr><td><code>FROM</code></td><td>基础镜像 (起点)</td></tr>
+<tr><td><code>WORKDIR</code></td><td>后面命令的工作目录</td></tr>
+<tr><td><code>COPY</code></td><td>从你机器拷文件进容器</td></tr>
+<tr><td><code>RUN</code></td><td>构建时执行命令 (结果留在镜像里)</td></tr>
+<tr><td><code>CMD</code></td><td>容器启动时执行的命令 (只执行一次)</td></tr>
+<tr><td><code>EXPOSE</code></td><td>声明监听端口 (仅文档作用)</td></tr>
+<tr><td><code>ENV</code></td><td>设环境变量</td></tr>
+<tr><td><code>ARG</code></td><td>构建时可传入的参数</td></tr>
+<tr><td><code>USER</code></td><td>用哪个用户跑</td></tr>
+<tr><td><code>ENTRYPOINT</code></td><td>类似 CMD 但更强制</td></tr>
+</table>
+
+<h4>9.7 一图看清"构建 vs 运行"</h4>
+
+<pre class="flow">构建时 (docker build)                    运行时 (docker run)
+─────────────────────                     ─────────────────
+FROM node:20-alpine AS build              FROM nginx:1.27-alpine
+  下载 node 镜像                            下载 nginx 镜像
+     ↓                                        ↓
+WORKDIR /app                              COPY --from=build /app/dist
+COPY package.json                            ↓
+RUN npm install                           ← 只留静态文件 + nginx
+COPY . .                                     ↓
+RUN npm run build                         启动: nginx -g 'daemon off;'
+  生成 dist/                                监听 80 端口
+     │
+     │ 只拷 dist/ 出去
+     ▼
+  丢掉整个 build 阶段
+  (node/npm/源码全不要)</pre>
+
+<div class="big" style="border-color:#107c10;background:#e6f7e6;">
+<strong>Dockerfile 一句话思路</strong>: 用最少的东西把应用跑起来.
+<ul>
+<li>基础镜像选小的 (alpine)</li>
+<li>依赖和代码分开拷利用缓存</li>
+<li>多阶段构建扔掉构建工具</li>
+<li>非 root 跑更安全</li>
+<li>.dockerignore 别拷进无用文件</li>
+</ul>
+</div>
+</div>
+
+<div class="tip">
+<strong>--build</strong> 意思是"如果 Dockerfile 或代码变了, 强制重新构建镜像". 不加 --build 就直接用旧镜像.<br>
+<strong>第一次跑</strong> 需要 3-10 分钟 (拉镜像 + 装 npm 依赖). 之后再跑几秒.
+</div>
+
+
+<hr style="margin:40px 0;">
+<h3 id="sec-012">2. Linux 命令 (按频率排)</h3>
+
+
+<h4>9.1 每天必用 (Top 20)</h4>
+
+<table>
+<tr><th>命令</th><th>用法</th></tr>
+<tr><td><code>ls -lah</code></td><td>列文件 (含隐藏, 人类可读大小)</td></tr>
+<tr><td><code>cd path</code></td><td>切目录</td></tr>
+<tr><td><code>pwd</code></td><td>当前目录</td></tr>
+<tr><td><code>cat file</code></td><td>看文件全部</td></tr>
+<tr><td><code>less file</code></td><td>分页看大文件 (按 q 退出)</td></tr>
+<tr><td><code>tail -f file</code></td><td>实时看日志追加</td></tr>
+<tr><td><code>head -n 20 file</code></td><td>看前 20 行</td></tr>
+<tr><td><code>grep "err" file</code></td><td>搜关键字</td></tr>
+<tr><td><code>grep -r "todo" ./src</code></td><td>递归搜代码</td></tr>
+<tr><td><code>cp src dst</code></td><td>复制</td></tr>
+<tr><td><code>mv src dst</code></td><td>移动/重命名</td></tr>
+<tr><td><code>rm -rf dir</code></td><td>删除目录 (小心!)</td></tr>
+<tr><td><code>mkdir -p a/b/c</code></td><td>创建多级目录</td></tr>
+<tr><td><code>chmod +x script.sh</code></td><td>加可执行权限</td></tr>
+<tr><td><code>chown user:group file</code></td><td>改所有者</td></tr>
+<tr><td><code>ps aux | grep node</code></td><td>找进程</td></tr>
+<tr><td><code>kill -9 &lt;pid&gt;</code></td><td>强杀进程</td></tr>
+<tr><td><code>top / htop</code></td><td>看 CPU 内存</td></tr>
+<tr><td><code>df -h</code></td><td>看磁盘使用</td></tr>
+<tr><td><code>du -sh dir</code></td><td>看目录占用</td></tr>
+</table>
+
+<h4>9.2 网络排查</h4>
+
+<table>
+<tr><th>命令</th><th>用途</th></tr>
+<tr><td><code>ping host</code></td><td>测通不通</td></tr>
+<tr><td><code>traceroute host</code></td><td>看路径</td></tr>
+<tr><td><code>nslookup / dig</code></td><td>DNS 查询</td></tr>
+<tr><td><code>curl -v url</code></td><td>看 HTTP 完整交互</td></tr>
+<tr><td><code>curl -I url</code></td><td>只看响应头</td></tr>
+<tr><td><code>netstat -tlnp</code> / <code>ss -tlnp</code></td><td>看监听端口</td></tr>
+<tr><td><code>ss -tan</code></td><td>看所有 TCP 连接</td></tr>
+<tr><td><code>tcpdump -i eth0 port 80</code></td><td>抓包</td></tr>
+<tr><td><code>ip addr</code> / <code>ifconfig</code></td><td>看网卡</td></tr>
+<tr><td><code>ip route</code></td><td>看路由表</td></tr>
+</table>
+
+<h4>9.3 文本处理 (常问)</h4>
+
+<table>
+<tr><th>命令</th><th>用途</th></tr>
+<tr><td><code>awk '{print $1}' file</code></td><td>按列取</td></tr>
+<tr><td><code>sed 's/foo/bar/g' file</code></td><td>替换</td></tr>
+<tr><td><code>sort file | uniq -c</code></td><td>去重统计</td></tr>
+<tr><td><code>wc -l file</code></td><td>数行数</td></tr>
+<tr><td><code>cut -d: -f1 /etc/passwd</code></td><td>按分隔符切</td></tr>
+<tr><td><code>xargs</code></td><td>把上一命令的输出作为下一命令的参数</td></tr>
+<tr><td><code>jq '.field' data.json</code></td><td>JSON 处理</td></tr>
+</table>
+
+<h4>9.4 Docker 常用</h4>
+
+<pre><code>docker ps                          # 看运行中容器
+docker ps -a                       # 含已停止
+docker images                      # 看镜像
+docker build -t name:tag .         # 构建
+docker run -d -p 8080:80 nginx     # 后台跑, 端口映射
+docker exec -it &lt;id&gt; sh            # 进容器里
+docker logs -f &lt;id&gt;                # 看日志
+docker stop / rm / rmi             # 停/删容器/删镜像
+docker system prune -a             # 清理无用</code></pre>
+
+<h4>9.5 kubectl 常用 (K8s)</h4>
+
+<pre><code>kubectl get pods -A                # 看所有 namespace 的 Pod
+kubectl get all -n todo            # 看某 namespace 的所有资源
+kubectl describe pod &lt;name&gt;        # 详细信息 + 事件
+kubectl logs -f &lt;pod&gt;              # 实时日志
+kubectl logs &lt;pod&gt; --previous      # 前一次崩溃的日志
+kubectl exec -it &lt;pod&gt; -- sh       # 进 Pod
+kubectl apply -f file.yaml         # 应用
+kubectl delete -f file.yaml        # 删
+kubectl port-forward svc/backend 8080:80 -n todo   # 本地转发
+kubectl rollout status deploy/backend -n todo      # 看滚动更新
+kubectl rollout undo deploy/backend -n todo        # 回滚
+kubectl top pods -n todo                            # 看资源使用
+kubectl get events -n todo --sort-by='.lastTimestamp'  # 事件时间线</code></pre>
+
+<h4>9.6 Azure CLI 常用</h4>
+
+<pre><code>az login
+az account show                    # 当前订阅
+az account set -s &lt;subscription&gt;
+az group create -n rg -l eastasia
+az aks list -o table
+az aks get-credentials -g rg -n aks
+az acr login -n myacr
+az keyvault secret show --vault-name kv -n secret</code></pre>
+
+<!-- ================================================================ -->
+<!--            📝 实操学习日志 · 按周/天组织                         -->
+<!-- ================================================================ -->
+
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!--                     区块 3 · 实操日志                          -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+
+<h2 style="background:#5c2d91;color:#fff;padding:14px 22px;border-radius:6px;margin-top:60px;font-size:1.7em;" id="sec-013">📝 区块 3 · 实操日志 (你亲手做过什么)</h2>
+
+<div class="big" style="border-color:#5c2d91;background:#f5f0fa;">
+按 <strong>Week/Day</strong> 组织. 每完成一天就填对应 Day 的内容 (目标 · 步骤 · 遇到什么坑 · 一段话总结). 未完成的 Day 保持"待做"状态.
+</div>
+
+
+<!-- ═════════════════════════════════════════════════ -->
+<!-- Week 1 · 打通全栈本地环境                          -->
+<!-- ═════════════════════════════════════════════════ -->
+<h2 style="background:#0078d4;" id="sec-014">▸ Week 1 · 打通全栈本地环境</h2>
+
+<h3 style="color:#107c10;" id="sec-015">Day 1 · 环境自检 + 本地跑通 Todo App ✅</h3>
+
+<div class="big" style="border-color:#107c10;background:#e6f7e6;">
+<strong>状态</strong>: 已完成. <strong>产出</strong>: 三个进程本地跑, 浏览器能玩 Todo. 下面是详细过程.
+</div>
+
+<div class="big" style="border-color:#5c2d91;background:#f5f0fa;">
+这一段是<strong>你亲手跑过一次的完整流程记录</strong>。每一步"做了什么 · 为什么做 · 遇到什么错 · 怎么修"都记下来, 以后重跑, 直接翻这段.
+</div>
+
+<h3 id="sec-016">Day 1 · 目标</h3>
+<ul>
+<li>确认开发工具都装了 (docker / node / az / kubectl)</li>
+<li>本地用 <code>docker compose</code> 跑通 Todo App</li>
+<li>浏览器打开 <code>localhost:5173</code> 能看到 Todo 界面</li>
+</ul>
+
+<h3 id="sec-017">Day 1 · Step 4 (新版): 用 docker 只起数据库</h3>
+
+<div class="box">
+<strong>做什么</strong>: 用一行 docker 命令跑 postgres, 不用 docker compose (因为 compose 会连带构建后端前端).<br>
+<strong>为什么</strong>: 数据库镜像是官方 postgres, docker 直接从 Docker Hub 拉, 不涉及 npm. 你已经能拉了.
+</div>
+
+<pre><code># 终端 1 (打开一个 PowerShell, 别关)
+docker run -d --name todo-db `
+  -e POSTGRES_PASSWORD=dev `
+  -e POSTGRES_DB=todo `
+  -p 5432:5432 `
+  postgres:16-alpine
+
+# 验证
+docker ps</code></pre>
+
+<div class="tip">
+<strong>参数解释</strong>:
+<ul>
+<li><code>-d</code>: 后台跑</li>
+<li><code>--name todo-db</code>: 给容器起名字, 方便后续 stop/start</li>
+<li><code>-e KEY=VAL</code>: 塞环境变量, postgres 靠它设初始密码和库名</li>
+<li><code>-p 5432:5432</code>: 把容器里 5432 端口映射到你机器的 5432</li>
+<li><code>postgres:16-alpine</code>: 用哪个镜像 (alpine 是精简版)</li>
+</ul>
+</div>
+
+<h3 id="sec-018">Day 1 · Step 5: 后端本地跑</h3>
+
+<div class="box">
+<strong>做什么</strong>: 直接用你机器上的 Node.js 跑后端, 不打包成容器.<br>
+<strong>为什么</strong>: 你机器上 npm 已经配好走微软代理, <code>npm install</code> 能成功. 后端本地跑还能自动热重载 (改了代码自动重启).
+</div>
+
+<pre><code># 终端 2 (新开一个 PowerShell 窗口)
+cd c:\Users\jingwang1\tech-mastery\fullstack-lab\todo-backend
+
+# 装依赖 (走微软代理, 1-3 分钟)
+npm install
+
+# 设数据库连接串 (只对当前 PowerShell 生效)
+$env:DATABASE_URL = "postgresql://postgres:dev@localhost:5432/todo"
+
+# 建表 (Prisma 根据 schema.prisma 生成 SQL 建表)
+npx prisma migrate dev --name init
+
+# 启动后端 (dev 模式, 改代码自动重启)
+npm run dev</code></pre>
+
+<div class="find">
+<strong>成功标志</strong>: 看到 <code>API listening on :8080</code>. 别关这个终端.<br>
+<strong>验证</strong>: 新开浏览器输 <code>http://localhost:8080/healthz</code>, 应该看到 <code>ok</code>.
+</div>
+
+<h3 id="sec-019">Day 1 · Step 6: 前端本地跑</h3>
+
+<pre><code># 终端 3 (再开一个新 PowerShell)
+cd c:\Users\jingwang1\tech-mastery\fullstack-lab\todo-frontend
+npm install
+npm run dev</code></pre>
+
+<div class="find">
+<strong>成功标志</strong>: 看到:
+<pre>VITE ready in xxx ms
+  Local:   http://localhost:5173/</pre>
+别关这个终端.
+</div>
+
+<h3 id="sec-020">Day 1 · Step 7: 打开浏览器验证</h3>
+
+<table>
+<tr><th>地址</th><th>你会看到</th><th>如果失败</th></tr>
+<tr><td>http://localhost:5173</td><td>Todo 界面, 加/删按钮可用</td><td>看终端 3 的日志</td></tr>
+<tr><td>http://localhost:8080/api/todos</td><td>JSON <code>[]</code> 或已有的 todos</td><td>看终端 2 的日志</td></tr>
+<tr><td>http://localhost:8080/healthz</td><td><code>ok</code></td><td>后端根本没起</td></tr>
+</table>
+
+<h3 id="sec-021">Day 1 · ✅ 最终能跑通的正确步骤 (真实版, 排除坑之后)</h3>
+
+<div class="big" style="border-color:#107c10;background:#e6f7e6;">
+下面是<strong>你实际验证过</strong>的启动步骤. 前面几节里挣扎的过程都保留着作为"踩坑记录", 但如果你只想再跑一次, 照这里做就行.
+</div>
+
+<h4>前提</h4>
+<ul>
+<li>Docker Desktop 已启动 (右下角小鲸鱼稳定不转)</li>
+<li>你机器上已经跑着一个 <code>agent_nexus_postgres</code> 容器 (来自你别的项目). 我们<strong>复用它</strong>不新起容器.</li>
+<li>如果没有这个容器, 就换成方案 B: 新起 <code>todo-db</code> 用 5433 端口.</li>
+</ul>
+
+<h4>Step A · 在已有的 postgres 里建一个 todo 数据库</h4>
+
+<pre><code># 看它的密码 (只需要看一次, 记下来)
+docker inspect agent_nexus_postgres --format '{{range .Config.Env}}{{println .}}{{end}}'
+# 你机器上是: user=nexus_admin, password=nexus_admin
+
+# 建 todo 库
+docker exec agent_nexus_postgres psql -U nexus_admin -d agent_nexus -c "CREATE DATABASE todo;"
+
+# 确认
+docker exec agent_nexus_postgres psql -U nexus_admin -d agent_nexus -c "\l"</code></pre>
+
+<div class="find">
+<strong>关键理解</strong>: 一个 postgres 实例里可以放多个数据库. <code>agent_nexus</code> (你原来的项目) 和 <code>todo</code> (本项目) 各自独立, 互不干扰. 就像一栋楼里多个房间.
+</div>
+
+<h4>Step B · 后端跑起来</h4>
+
+<p><strong>开一个 PowerShell 窗口</strong>, 依次执行:</p>
+
+<pre><code>cd c:\Users\jingwang1\tech-mastery\fullstack-lab\todo-backend
+
+# 第一次要装依赖 (以后不用)
+npm install
+
+# 每次开新终端都要设 (环境变量只对当前窗口生效)
+$env:DATABASE_URL = "postgresql://nexus_admin:nexus_admin@localhost:5432/todo"
+
+# 第一次要建表 (以后不用)
+npx prisma migrate dev --name init
+
+# 启动
+npm run dev</code></pre>
+
+<div class="find">
+<strong>成功标志</strong>: 最后一行是 <code>API listening on :8080</code>. <strong>别关这个窗口</strong>.<br>
+<strong>验证</strong>: 另开浏览器输 <code>http://localhost:8080/healthz</code>, 看到 <code>ok</code> 就是好的.
+</div>
+
+<h4>Step C · 前端跑起来</h4>
+
+<p><strong>另开一个 PowerShell 窗口</strong>:</p>
+
+<pre><code>cd c:\Users\jingwang1\tech-mastery\fullstack-lab\todo-frontend
+
+# 第一次要装 (以后不用)
+npm install
+
+# 启动
+npm run dev</code></pre>
+
+<div class="find">
+<strong>成功标志</strong>: 看到:
+<pre>VITE ready in xxx ms
+Local:   http://localhost:5173/</pre>
+<strong>别关这个窗口</strong>.
+</div>
+
+<h4>Step D · 浏览器</h4>
+
+<pre><code>http://localhost:5173</code></pre>
+
+<p>加两个 Todo 试试. 界面能加/删/勾选, 就是全线打通了.</p>
+
+<h4>Step E · 明天再来 · 快速重启</h4>
+
+<pre><code># 数据库 (如果 docker ps 里已经在跑就跳过)
+docker start agent_nexus_postgres
+
+# 后端 (跳过 install / migrate, 直接跑)
+cd c:\Users\jingwang1\tech-mastery\fullstack-lab\todo-backend
+$env:DATABASE_URL = "postgresql://nexus_admin:nexus_admin@localhost:5432/todo"
+npm run dev
+
+# 前端 (跳过 install)
+cd c:\Users\jingwang1\tech-mastery\fullstack-lab\todo-frontend
+npm run dev</code></pre>
+
+<h4>Step F · 关闭停下</h4>
+
+<pre><code># 两个 npm run dev 窗口分别按 Ctrl+C
+# 数据库 (如果别的项目也在用就别停)
+docker stop agent_nexus_postgres
+
+# 查看当前状态
+docker ps
+Get-NetTCPConnection -LocalPort 5432,8080,5173 -State Listen -ErrorAction SilentlyContinue</code></pre>
+
+<h4>本次修复 · 关键动作回顾</h4>
+
+<table>
+<tr><th>发现的问题</th><th>怎么修</th></tr>
+<tr><td>Docker 网络代理容器构建总失败</td><td>放弃 <code>docker compose build</code>, 改本地 <code>npm run dev</code></td></tr>
+<tr><td><code>docker run --name todo-db -p 5432:5432</code> 报 port already allocated</td><td>因为已有 <code>agent_nexus_postgres</code> 占着 5432, 复用它, 不新起</td></tr>
+<tr><td>agent_nexus 里没有 todo 数据库</td><td><code>psql -c "CREATE DATABASE todo"</code> 建一个</td></tr>
+<tr><td>用户不是默认 <code>postgres</code></td><td><code>docker inspect</code> 拿到 <code>nexus_admin/nexus_admin</code>, 改 DATABASE_URL</td></tr>
+<tr><td>之前进程死掉但端口占着</td><td><code>Stop-Process -Id &lt;pid&gt; -Force</code> 强杀</td></tr>
+</table>
+
+<h4>你学到的三件事 (可以用来讲经历)</h4>
+
+<div class="big" style="border-color:#5c2d91;background:#f5f0fa;">
+<ol>
+<li><strong>容器隔离性 vs 主机资源</strong>: 容器"独立"是指它内部环境干净, 但它<strong>用主机的端口和网络</strong>. 主机端口冲突, 容器就起不来.</li>
+<li><strong>Docker 不是必需, 是工具</strong>: 学习期本地跑 3 个进程一样能玩. Docker 的价值在<strong>把环境打包成镜像给别人复用</strong>, 学习期用不着这一点.</li>
+<li><strong>复用现有资源</strong>: 你已经有一个 postgres 在跑了, 再起一个只会浪费. 一个数据库实例可以装多个库, 这是数据库的基本能力.</li>
+</ol>
+</div>
+
+<!-- ================================================================ -->
+
+<hr style="margin:40px 0;">
+<h3 style="color:#107c10;" id="sec-022">Day 2 · 读代码 + 观察请求 ✅ 已完成</h3>
+
+<div class="box" style="border-left:6px solid #107c10;">
+<strong>今日目标</strong>:
+<ul>
+<li>逐行读 <code>todo-backend/src/server.ts</code> 的注释, 看懂每一段</li>
+<li>逐行读 <code>todo-frontend/src/App.tsx</code> 的注释 (下次继续)</li>
+<li>打开 Chrome F12 → Network, 加/删/勾选 Todo 时观察每个请求</li>
+<li>写笔记: 一次点击后, 请求经过了哪几层</li>
+</ul>
+
+<strong>做了哪些步骤</strong>:
+<ol>
+<li>后端 npm run dev 起来, 浏览器打开 http://localhost:5173</li>
+<li>看后端窗口的日志, 每次 UI 操作都对应一条 log</li>
+<li>玩了删除 / 添加 / 反复勾选 / 取消勾, 总共产生 15+ 条请求</li>
+<li>逐段读 server.ts, 学到 7 讲内容:
+    <ul>
+    <li>第 1 讲 · schema.prisma · Todo 表 5 个字段 + @id/@default 装饰器</li>
+    <li>第 2 讲 · import 依赖 · express/cors/PrismaClient 各自干什么</li>
+    <li>第 3 讲 · 初始化 · const app/prisma/PORT</li>
+    <li>第 4 讲 · 中间件 · cors + express.json + 自定义日志</li>
+    <li>第 5 讲 · 健康检查 · /healthz 和 /readyz 为什么分开</li>
+    <li>第 6 讲 · 业务 API · GET/POST/PATCH/DELETE 对应 4 个数据库操作</li>
+    <li>第 7 讲 · 优雅退出 · SIGTERM 处理</li>
+    </ul>
+</li>
+</ol>
+
+<strong>观察结果 · 4 大操作对应 HTTP 方法</strong>:
+<table>
+<tr><th>操作</th><th>Method</th><th>路径</th><th>数据库操作</th></tr>
+<tr><td>页面加载</td><td>GET</td><td>/api/todos</td><td>SELECT * FROM Todo</td></tr>
+<tr><td>添加</td><td>POST</td><td>/api/todos</td><td>INSERT INTO Todo</td></tr>
+<tr><td>勾选/取消</td><td>PATCH</td><td>/api/todos/&lt;id&gt;</td><td>UPDATE Todo SET done=?</td></tr>
+<tr><td>删除</td><td>DELETE</td><td>/api/todos/&lt;id&gt;</td><td>DELETE FROM Todo</td></tr>
+</table>
+
+<strong>意外发现</strong>:
+<ul>
+<li>每次页面加载会有 <strong>2 次 GET</strong> - 是 <code>&lt;StrictMode&gt;</code> 双重触发 useEffect, 帮开发时发现副作用 bug. 生产环境只 1 次.</li>
+<li>URL 里的 <code>/api/todos/3</code> 里的 3 就是<strong>数据库主键 id</strong>. 前端知道点了哪条靠这个.</li>
+<li>反复勾选一个 todo, 每次点击都发一次 PATCH + 数据库 UPDATE. "点一下 = 一次网络请求 + 一次数据库写入".</li>
+</ul>
+
+<strong>一段话总结</strong>:
+<p>今天理清了后端一个完整请求的路径: <strong>浏览器发请求 → Vite 代理 → Express 中间件 (cors/json/日志) → 路由匹配 → Prisma 调数据库 → 返回结果</strong>. 一段业务代码不过 10 几行, 但背后已经串起 5-6 个组件. 尤其明白了三件事:<br>
+1. <strong>schema.prisma 定义了数据长什么样</strong>, 一改就要 prisma migrate.<br>
+2. <strong>REST 4 大方法有语义: GET 查 / POST 新增 / PATCH 部分改 / DELETE 删</strong>, 不是随便选的.<br>
+3. <strong>健康检查分 /healthz 和 /readyz</strong> 是为了防雪崩 - 数据库抖动不该让所有 Pod 一起重启.
+</p>
+
+<strong>下次继续</strong>:
+<ul>
+<li>读 App.tsx (前端) 剩下的部分</li>
+<li>然后进 Day 3 加分类字段</li>
+</ul>
+</div>
+
+<hr style="margin:40px 0;">
+
+<h3 style="color:#107c10;" id="sec-023">Day 3 · 加"分类标签"字段 ✅ 已完成 (含 Day 4 前端筛选!)</h3>
+
+<div class="box" style="border-left:6px solid #107c10;">
+<strong>今日目标</strong>: 全套改一遍, 感受"数据流"
+<ol>
+<li>改 <code>prisma/schema.prisma</code>: 给 Todo 加 <code>tag String?</code> 字段 ✅</li>
+<li>跑 <code>npx prisma migrate dev --name add_tag_field</code> 建表 ✅</li>
+<li>改 <code>server.ts</code>: POST/PATCH 支持 tag ✅</li>
+<li>改 <code>App.tsx</code>: 输入区加分类下拉 + 列表显示彩色标签 ✅</li>
+<li>顺手做完了 Day 4 · 前端加 tag 筛选栏 ✅</li>
+</ol>
+
+<strong>做了哪些步骤</strong>:
+<ol>
+<li><strong>schema.prisma</strong>: 加 <code>tag String? @db.VarChar(50)</code>. 用 <code>?</code> 让字段可选 (老数据 tag 是 null 也不报错)</li>
+<li><strong>Ctrl+C 停后端</strong> → <code>npx prisma migrate dev --name add_tag_field</code>. Prisma 做了 3 件事: 生成 SQL migration 文件 · 在数据库跑 ALTER TABLE 加列 · 重新生成 Prisma Client 让 TS 类型知道有 tag 字段</li>
+<li><strong>server.ts</strong>: POST 接收 tag (可选, ≤50 字符) · PATCH 支持改 tag (传 null 清除)</li>
+<li><strong>App.tsx</strong>:
+    <ul>
+    <li>Todo interface 加 <code>tag: Tag | null</code></li>
+    <li>加 <code>TAGS = ['学习','工作','健康','生活']</code> 常量</li>
+    <li>状态加 <code>selectedTag</code> (添加时选) 和 <code>filterTag</code> (筛选时选)</li>
+    <li>add() 里发 tag 到后端</li>
+    <li>加下拉框 <code>&lt;select&gt;</code></li>
+    <li>加筛选栏按钮 + 每个分类的数字</li>
+    <li>列表里显示彩色 <code>&lt;span className="tag tag-学习"&gt;学习&lt;/span&gt;</code></li>
+    </ul>
+</li>
+<li><strong>index.css</strong>: 加 <code>.new select</code> · <code>.filter</code> · <code>.tag-学习/工作/健康/生活</code> 4 种颜色徽章</li>
+</ol>
+
+<strong>遇到什么坑</strong>:
+<ul>
+<li>刚改完 schema 就跑 migrate → Prisma 报 "engine locked". 修法: 先 Ctrl+C 停后端 (ts-node-dev 锁着 Prisma Client), 再 migrate.</li>
+<li>加 tag 字段用了 <code>String?</code> 而不是 <code>String</code>. 前者允许 null, 后者要求所有老数据也必须有值. 老数据没 tag 就崩了.</li>
+<li>curl 测新 API 返回 <code>"tag": null</code> - 这是<strong>对的</strong>. 前端没发 tag, 数据库就存 null.</li>
+</ul>
+
+<strong>一段话总结</strong>:
+<p>今天最大的收获是<strong>亲手完成"改一个字段 → 后端 → 数据库 → 前端 → 界面"完整的数据流</strong>. 顺序不能乱:
+<ol>
+<li><strong>schema 先改</strong> (数据形状变了)</li>
+<li><strong>migrate 建表</strong> (数据库跟上)</li>
+<li><strong>后端 API 改</strong> (能读写新字段)</li>
+<li><strong>前端 interface 加</strong> (TypeScript 知道新字段)</li>
+<li><strong>UI 改</strong> (让用户能操作)</li>
+</ol>
+任何一环少改, 前端就拿不到数据或者拿到但显示不出. 尤其明白了 <code>String?</code> 的价值: 加新字段用可选类型, 老数据不受影响, 系统能平滑升级.</p>
+
+<strong>顺便学到的 (Day 4 顺手做完了)</strong>:
+<ul>
+<li>React 里"筛选"不需要新的 API. 前端拿全部数据后自己 <code>.filter()</code> 就好. 数据量大才需要后端筛.</li>
+<li><code>as const</code> 让 TypeScript 把数组当成"元组", 类型自动推导出联合类型 <code>'学习' | '工作' | '健康' | '生活'</code>. 后面选择器和过滤器复用这个类型, 少写代码.</li>
+</ul>
+
+<hr>
+
+<h4 style="color:#5c2d91;">🔍 深化理解 · 加一个字段 4 层数据流真相 (答题+验证)</h4>
+
+<div style="background:#f5f0fa;border-left:6px solid #5c2d91;padding:14px 18px;margin:14px 0;border-radius:0 4px 4px 0;">
+反复思考今天做的事, 我把"加 tag 字段"背后的<strong>4 层数据流</strong>用"答题+看真相"方式重新走一遍, 找出<strong>最容易踩的坑</strong>.
+</div>
+
+<h5>4 层数据流 · 每层的角色</h5>
+
+<table style="width:100%;border-collapse:collapse;margin:12px 0;">
+<tr style="background:#f6f8fa;">
+  <th style="border:1px solid #e1e4e8;padding:8px 12px;text-align:left;">层</th>
+  <th style="border:1px solid #e1e4e8;padding:8px 12px;text-align:left;">是什么</th>
+  <th style="border:1px solid #e1e4e8;padding:8px 12px;text-align:left;">改这层的动作</th>
+</tr>
+<tr>
+  <td style="border:1px solid #e1e4e8;padding:8px 12px;">① <code>schema.prisma</code></td>
+  <td style="border:1px solid #e1e4e8;padding:8px 12px;"><strong>说明书 · 你想要什么</strong></td>
+  <td style="border:1px solid #e1e4e8;padding:8px 12px;">加一行 <code>tag String?</code></td>
+</tr>
+<tr>
+  <td style="border:1px solid #e1e4e8;padding:8px 12px;">② <strong>数据库真实结构</strong></td>
+  <td style="border:1px solid #e1e4e8;padding:8px 12px;"><strong>仓库 · 真实存的东西</strong></td>
+  <td style="border:1px solid #e1e4e8;padding:8px 12px;">跑 <code>npx prisma migrate dev</code></td>
+</tr>
+<tr>
+  <td style="border:1px solid #e1e4e8;padding:8px 12px;">③ <code>server.ts</code></td>
+  <td style="border:1px solid #e1e4e8;padding:8px 12px;"><strong>搬运工 · 读写数据库</strong></td>
+  <td style="border:1px solid #e1e4e8;padding:8px 12px;">在 POST/PATCH 的 <code>data:</code> 里显式写 tag</td>
+</tr>
+<tr>
+  <td style="border:1px solid #e1e4e8;padding:8px 12px;">④ <code>App.tsx</code></td>
+  <td style="border:1px solid #e1e4e8;padding:8px 12px;"><strong>UI · 让用户选/看</strong></td>
+  <td style="border:1px solid #e1e4e8;padding:8px 12px;">加 interface 字段 + 下拉框 + 显示徽章</td>
+</tr>
+</table>
+
+<h5>易错点 1 · 只改 schema 不 migrate → 数据库没变</h5>
+
+<div style="background:#fce8e8;border-left:6px solid #a4262c;padding:12px 16px;margin:12px 0;border-radius:0 4px 4px 0;">
+<strong>症状</strong>: 后端一启动就报错, 说数据库找不到 tag 列.<br>
+<strong>原因</strong>: schema.prisma 只是"图纸", 数据库看不到. 必须跑 migrate 才实际改数据库.<br>
+<strong>修法</strong>: <code>Ctrl+C</code> 停后端 → <code>npx prisma migrate dev --name xxx</code> → 重启后端.
+</div>
+
+<h5>易错点 2 · 读 (GET) 自动, 写 (POST) 手动</h5>
+
+<div style="background:#fff8c5;border-left:6px solid #d4a017;padding:12px 16px;margin:12px 0;border-radius:0 4px 4px 0;">
+<strong>这是 Prisma 最阴险的一个陷阱</strong>:
+
+<table style="width:100%;border-collapse:collapse;margin:8px 0;">
+<tr style="background:#f6f8fa;">
+  <th style="border:1px solid #e1e4e8;padding:6px 10px;text-align:left;">操作</th>
+  <th style="border:1px solid #e1e4e8;padding:6px 10px;text-align:left;">是否自动带新字段</th>
+</tr>
+<tr>
+  <td style="border:1px solid #e1e4e8;padding:6px 10px;"><strong>GET</strong> (读)</td>
+  <td style="border:1px solid #e1e4e8;padding:6px 10px;"><strong>✅ 自动</strong> - <code>findMany()</code> 默认返回所有列</td>
+</tr>
+<tr>
+  <td style="border:1px solid #e1e4e8;padding:6px 10px;"><strong>POST / PATCH</strong> (写)</td>
+  <td style="border:1px solid #e1e4e8;padding:6px 10px;"><strong>❌ 手动</strong> - <code>data:</code> 里必须显式写才存</td>
+</tr>
+</table>
+
+<strong>沉默 bug 场景</strong>: schema 加了 tag, migrate 了, 但 POST 里忘了加 tag → 前端加 todo 请求成功, 但数据库 tag 是 null. 表面正常, 数据丢了.
+</div>
+
+<h5>你考古看真相的证据链</h5>
+
+<div style="background:#f1fcf1;border:2px solid #107c10;padding:14px 18px;margin:12px 0;border-radius:6px;">
+
+<strong>1. 看 schema 里的说明书</strong>:
+<pre><code>tag  String?  @db.VarChar(50)</code></pre>
+
+<strong>2. 看数据库真的加了列</strong>:
+<pre><code>docker exec agent_nexus_postgres psql -U nexus_admin -d todo -c "\d \"Todo\""
+
+Column    | Type                   | Nullable
+──────────┼────────────────────────┼──────────
+id        | integer                | not null
+title     | character varying(200) | not null
+done      | boolean                | not null
+createdAt | timestamp              | not null
+updatedAt | timestamp              | not null
+tag       | character varying(50)  |          ← 允许 null, 因为你写了 String?
+</code></pre>
+
+<strong>3. 看 server.ts 里的搬运工 (POST 写 · 手动)</strong>:
+<pre><code>const { title, tag } = req.body;           // 从请求取 tag
+const todo = await prisma.todo.create({
+  data: {
+    title: title.trim(),
+    done: false,
+    ...(tag ? { tag: tag.trim() } : {})    // 必须显式写才存!
+  }
+});</code></pre>
+
+<strong>4. 看 GET 是免费的 (自动读全字段)</strong>:
+<pre><code>const todos = await prisma.todo.findMany({
+  orderBy: { createdAt: 'desc' }
+  // 没写 select, 就返所有列 (含 tag)
+});</code></pre>
+</div>
+
+<h5>Q&A · 检查你懂了没</h5>
+
+<div class="qa">
+<strong>Q1</strong>: 只改 schema 不跑 migrate, 数据库里会有 tag 列吗?<br>
+<strong>A</strong>: 不会. schema 只是说明书, 数据库不会自动变.
+</div>
+
+<div class="qa">
+<strong>Q2</strong>: schema 改了 + migrate 跑了, 但没改 server.ts, 后端启动会怎样?<br>
+<strong>A</strong>: 后端启动 OK (Prisma Client 已经知道 tag). 但用户发带 tag 的 POST 时 tag 会被扔掉 (data 里没写).
+</div>
+
+<div class="qa">
+<strong>Q3</strong>: 加个新字段 <code>priority Int?</code>, migrate 跑了, 但没改 server.ts GET. 前端能拿到 priority 吗?<br>
+<strong>A</strong>: 能. <code>findMany()</code> 自动返回所有列, priority 也在.
+</div>
+
+<div class="qa">
+<strong>Q4</strong>: 同上, 但用户加新 todo 时 priority 会被存吗?<br>
+<strong>A</strong>: 不会. POST 里 <code>data:</code> 没写 priority, 数据库存 null.
+</div>
+
+<h5>一句话总结 · 4 层数据流</h5>
+
+<div style="background:#e6f7e6;border:2px solid #107c10;padding:14px 18px;margin:12px 0;border-radius:6px;">
+<strong>加一个字段, 4 层都要跟上</strong>:
+<ol>
+<li><strong>schema.prisma</strong> - 声明字段 (说明书)</li>
+<li><strong>prisma migrate</strong> - 让数据库真加列 (执行)</li>
+<li><strong>server.ts POST/PATCH</strong> - 显式在 <code>data:</code> 里写 (让写入生效)</li>
+<li><strong>App.tsx interface + UI</strong> - 让 TypeScript 知道 + 让用户能操作</li>
+</ol>
+<strong>GET 例外</strong>: 免费自动带新字段, 因为 Prisma <code>findMany()</code> 默认全字段返回.<br><br>
+<strong>三层里任一层没跟上, 就"沉默失败" - 表面正常, 数据丢了</strong>.
+</div>
+</div>
+
+<hr style="margin:40px 0;">
+
+<h3 style="color:#107c10;" id="sec-024">Day 4 · 加按 tag 过滤 API + 前端筛选 ✅ 已完成 (Day 3 顺手做完)</h3>
+
+<div class="box" style="border-left:6px solid #107c10;">
+<strong>今日目标</strong>:
+<ol>
+<li>改 <code>server.ts</code>: <code>GET /api/todos?tag=xxx</code> 支持过滤 ← <strong>没做, 选了前端方案</strong></li>
+<li>改 <code>App.tsx</code>: 顶部加 tag 下拉筛选 ✅</li>
+</ol>
+
+<strong>决策 · 为什么没改后端</strong>:
+<p>加筛选有两种做法:
+<ul>
+<li><strong>后端筛</strong>: 前端点"学习", 发新请求 <code>GET /api/todos?tag=学习</code>. 后端加 <code>WHERE tag = ?</code>. 数据量大 (10000+ 条) 时必须这样.</li>
+<li><strong>前端筛</strong>: 前端一次拿全部, 用 JS <code>.filter()</code> 本地筛. 数据量小 (100 条以内) 时简单快速, 也不用发新请求.</li>
+</ul>
+学习阶段数据量小, 选前端筛更简单. 生产上有 10000+ 条 todo 时才改后端.</p>
+
+<strong>做了哪些步骤</strong>: 已在 Day 3 里详细写了 (筛选栏和 tag 显示是一起改的).
+
+<strong>一段话总结</strong>:
+<p>学到一个架构决策: <strong>前端筛 vs 后端筛不是"技术问题", 是"数据量问题"</strong>. 小数据前端筛快速简洁, 大数据必须后端筛避免拉全表. 面对新需求, 先想清"我这数据量到底多大" 再决定架构.</p>
+</div>
+
+<hr style="margin:40px 0;">
+
+<h3 style="color:#666;" id="sec-025">Day 5-7 · Linux 命令 + git 提交项目 ⏳ 待做</h3>
+
+<div class="box">
+<strong>目标</strong>:
+<ul>
+<li>熟练 20 个 Linux 命令 (ls / cd / cat / grep / find / ps / kill / chmod ...)</li>
+<li>用 git 提交项目: init / add / commit / push 到 GitHub</li>
+<li>写 README, 说明怎么本地跑起</li>
+</ul>
+
+<strong>完成后填这里</strong>: (待填)
+</div>
+
+<!-- ═════════════════════════════════════════════════ -->
+<!-- Week 2 · Kubernetes 基础 (本地 minikube)          -->
+<!-- ═════════════════════════════════════════════════ -->
+<h2 style="background:#0078d4;" id="sec-026">▸ Week 2 · Kubernetes 基础 (本地 minikube)</h2>
+
+<h3 style="color:#666;" id="sec-027">Day 8 · 装 minikube + 跑第一个 pod ⏳</h3>
+<div class="box">目标: 装 minikube, 跑一个 nginx pod, 理解 pod / service / deployment.<br><strong>完成后填这里</strong>: (待填)</div>
+
+<h3 style="color:#666;" id="sec-028">Day 9-10 · 部署 Todo 到 minikube ⏳</h3>
+<div class="box">目标: 本地构建 Todo 镜像, kubectl apply 部署.<br><strong>完成后填这里</strong>: (待填)</div>
+
+<h3 style="color:#666;" id="sec-029">Day 11 · 加 Ingress ⏳</h3>
+<div class="box">目标: 让浏览器不用端口转发直接访问.<br><strong>完成后填这里</strong>: (待填)</div>
+
+<h3 style="color:#666;" id="sec-030">Day 12 · 探针 + 资源限制 ⏳</h3>
+<div class="box">目标: 试着杀 pod 看会不会自愈.<br><strong>完成后填这里</strong>: (待填)</div>
+
+<h3 style="color:#666;" id="sec-031">Day 13-14 · HPA + NetworkPolicy + 排查 ⏳</h3>
+<div class="box">目标: 自动扩缩 + 网络隔离 + 熟练 kubectl 排查命令.<br><strong>完成后填这里</strong>: (待填)</div>
+
+<!-- ═════════════════════════════════════════════════ -->
+<!-- Week 3 · 上 Azure AKS                             -->
+<!-- ═════════════════════════════════════════════════ -->
+<h2 style="background:#0078d4;" id="sec-032">▸ Week 3 · 上 Azure AKS (云上跑)</h2>
+
+<h3 style="color:#666;" id="sec-033">Day 15 · 建 AKS + ACR ⏳</h3>
+<div class="box">目标: az aks create + az acr create.<br><strong>完成后填这里</strong>: (待填)</div>
+
+<h3 style="color:#666;" id="sec-034">Day 16 · az acr build 云端构建镜像 ⏳</h3>
+<div class="box">目标: 绕开公司 npm 代理坑, 云端构建.<br><strong>完成后填这里</strong>: (待填)</div>
+
+<h3 style="color:#666;" id="sec-035">Day 17 · YAML 改镜像地址 + kubectl apply ⏳</h3>
+<div class="box">目标: 从 minikube YAML 迁到 AKS, 只改 image 一行.<br><strong>完成后填这里</strong>: (待填)</div>
+
+<h3 style="color:#666;" id="sec-036">Day 18 · Ingress + 域名 + HTTPS ⏳</h3>
+<div class="box">目标: cert-manager + Let's Encrypt 自动签发证书.<br><strong>完成后填这里</strong>: (待填)</div>
+
+<h3 style="color:#666;" id="sec-037">Day 19 · 连 Azure Database for PostgreSQL ⏳</h3>
+<div class="box">目标: 后端连托管 DB, 不再自己跑 postgres.<br><strong>完成后填这里</strong>: (待填)</div>
+
+<h3 style="color:#666;" id="sec-038">Day 20-21 · Azure Monitor + Application Insights ⏳</h3>
+<div class="box">目标: 看指标 + 请求追踪 + 用 KQL 查日志.<br><strong>完成后填这里</strong>: (待填)</div>
+
+<!-- ═════════════════════════════════════════════════ -->
+<!-- Week 4 · CI/CD + 运维                             -->
+<!-- ═════════════════════════════════════════════════ -->
+<h2 style="background:#0078d4;" id="sec-039">▸ Week 4 · CI/CD + 运维</h2>
+
+<h3 style="color:#666;" id="sec-040">Day 22-23 · GitHub Actions 自动化 ⏳</h3>
+<div class="box">目标: push main → 自动构建 + 部署到 AKS.<br><strong>完成后填这里</strong>: (待填)</div>
+
+<h3 style="color:#666;" id="sec-041">Day 24-25 · 压测 + 观察 HPA ⏳</h3>
+<div class="box">目标: k6 / hey 打压, 看自动扩容.<br><strong>完成后填这里</strong>: (待填)</div>
+
+<h3 style="color:#666;" id="sec-042">Day 26 · 故障演练 ⏳</h3>
+<div class="box">目标: 杀数据库 / 杀 pod, 看应用怎么反应.<br><strong>完成后填这里</strong>: (待填)</div>
+
+<h3 style="color:#666;" id="sec-043">Day 27 · 加缓存 + 异步任务 ⏳</h3>
+<div class="box">目标: Redis 缓存 + Service Bus 异步.<br><strong>完成后填这里</strong>: (待填)</div>
+
+<h3 style="color:#666;" id="sec-044">Day 28 · 完整复盘 · 一段话总结 ⏳</h3>
+<div class="box">
+<strong>产出</strong>: 一段话把 4 周做的事串起来 (30 秒能讲完), 加上 3 个最深的坑.<br>
+<strong>完成后填这里</strong>: (待填)
+</div>
+
+<!-- ════════════════════════════════════════════════════ -->
+<!--   产品迭代计划 · 从 Todo App 到超级学习打卡助手         -->
+<!-- ════════════════════════════════════════════════════ -->
+
+<h2 style="background:#5c2d91;color:#fff;padding:14px 22px;border-radius:6px;margin-top:60px;font-size:1.7em;" id="sec-045">🚀 产品迭代计划 · Todo App → 学习打卡超级 App</h2>
+
+<div class="big" style="border-color:#5c2d91;background:#f5f0fa;">
+<strong>愿景</strong>: 从简单 Todo 演进为<strong>每日学习打卡 + 事项记录 + AI 智能推荐</strong>的个人助手 App. 说不定以后能商业化.<br><br>
+<strong>状态</strong>: 计划已定, <strong>等你说 "P3" 时启动 P1</strong> (从最简单的开始, 一步步做).
+</div>
+
+<h3 id="sec-046">P1 · 学习打卡基础 (30 分钟)</h3>
+
+<div class="box">
+<strong>目标</strong>: 让 Todo 变成"打卡记录".
+<ul>
+<li>每个 Todo 加 <code>category</code> 字段: 学习 / 工作 / 健康 / 生活</li>
+<li>完成时自动记时间</li>
+<li>顶部显示 "今日完成 X 个 · 连续打卡 N 天"</li>
+<li>"今日目标" 卡片</li>
+</ul>
+
+<strong>要改的文件</strong>:
+<ul>
+<li><code>todo-backend/prisma/schema.prisma</code> — 加 category / completedAt 字段</li>
+<li><code>todo-backend/src/server.ts</code> — 加 /api/stats 统计接口</li>
+<li><code>todo-frontend/src/App.tsx</code> — 加分类选择 + 顶部打卡卡片</li>
+<li><code>todo-frontend/src/index.css</code> — 新样式</li>
+</ul>
+</div>
+
+<h3 id="sec-047">P2 · 数据可视化 + 日记 (60 分钟)</h3>
+
+<div class="box">
+<strong>目标</strong>: 让 App 有"数据感".
+<ul>
+<li>每天一条日记 (今天做了什么, 感受)</li>
+<li>图表: 过去 7 天完成量 · 分类占比 (用 recharts 或 chart.js)</li>
+<li>番茄钟: 点开始, 25 分钟倒计时, 完成后关联到某个 Todo</li>
+<li>周历视图: 每天一格, 完成越多颜色越深 (类似 GitHub 贡献图)</li>
+</ul>
+
+<strong>新加的技术</strong>: 图表库 · 时间处理 (dayjs) · 定时器 hook
+</div>
+
+<h3 id="sec-048">P3 · AI 智能建议 (要 Azure OpenAI Key)</h3>
+
+<div class="box">
+<strong>目标</strong>: 让 App "懂你".
+<ul>
+<li>每天早晨 AI 生成推荐 Todo (根据你历史)</li>
+<li>每周复盘: AI 分析你的模式, 指出问题 ("你周三总不打卡")</li>
+<li>对话框: "跟 AI 聊聊我今天该做什么"</li>
+<li>智能提醒: 根据你完成节奏调整推送时间</li>
+</ul>
+
+<strong>需要的资源</strong>:
+<ul>
+<li>Azure OpenAI 部署 (GPT-4o mini 就够)</li>
+<li>后端接 OpenAI SDK</li>
+<li>前端加对话组件</li>
+</ul>
+</div>
+
+<h3 id="sec-049">启动条件</h3>
+
+<div class="find">
+你说 <strong>"P3"</strong> = 启动 P1 (你原话意思是"到 P3 阶段"). 我会先做 P1, 跑通后你玩一玩, 再决定 P2 / 真 P3.<br><br>
+
+启动前会问你 3 个问题:
+<ol>
+<li>App 名字叫什么 (建议 "每日打卡" 或 "打卡小助手")</li>
+<li>主色调 (建议紫色渐变, 也可以橙 / 绿)</li>
+<li>默认分类 (学习/工作/健康/生活 够不够)</li>
+</ol>
+</div>
+
+
+</body>
+</html>

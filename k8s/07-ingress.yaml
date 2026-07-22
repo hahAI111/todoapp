@@ -1,0 +1,58 @@
+# 前提: 集群里已经装了 NGINX Ingress Controller
+#   helm install nginx ingress-nginx/ingress-nginx -n ingress-nginx --create-namespace
+#
+# 拿到公网 IP:
+#   kubectl get svc -n ingress-nginx nginx-ingress-nginx-controller
+#
+# 如果你有域名: 把它 A 记录指向那个 IP, 再开启下面 TLS 部分.
+# 如果没域名 (测试): 直接 curl 那个 IP + Host header 就能访问.
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: todo-ingress
+  namespace: todo
+  annotations:
+    # 后端支持大 body (可选)
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+    # 如果启用 cert-manager 自动签发证书, 取消下一行注释:
+    # cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  ingressClassName: nginx
+
+  # ── TLS 部分, 有域名再开 ────────────────
+  # tls:
+  # - hosts:
+  #   - todo.example.com
+  #   secretName: todo-tls  # cert-manager 会自动生成这个 Secret
+
+  rules:
+  - host: todo.example.com   # 换成你的域名, 或者不写用默认后端
+    http:
+      paths:
+      # /api/* 转发到后端 (前端请求 /api/todos 就会走这)
+      - path: /api
+        pathType: Prefix
+        backend:
+          service:
+            name: backend
+            port:
+              number: 80
+
+      # /healthz /readyz 也转到后端 (方便外部探活)
+      - path: /healthz
+        pathType: Exact
+        backend:
+          service:
+            name: backend
+            port:
+              number: 80
+
+      # 其它所有到前端
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: frontend
+            port:
+              number: 80

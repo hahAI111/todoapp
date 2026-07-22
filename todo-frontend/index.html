@@ -1,0 +1,22 @@
+<!--
+  index.html · 前端 HTML 入口 (只有这一个!)
+  ────────────────────────────────────────────
+  React 应用的一个特点: 只有一个 HTML, 里面几乎是空的.
+  真正的界面靠 JavaScript (React) 动态生成 DOM.
+  Vite 打包时会把 <script> 里的 main.tsx 编译成浏览器能跑的 JS.
+-->
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo</title>
+  </head>
+  <body>
+    <!-- React 会把整个应用挂到这个空 div 上 -->
+    <div id="root"></div>
+
+    <!-- 加载 main.tsx (Vite 编译后是 .js), 里面执行 createRoot(...).render(<App/>) -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

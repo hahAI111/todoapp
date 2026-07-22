@@ -1,0 +1,150 @@
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;
+  background:#f6f7f9;
+  color:#24292e;
+  min-height:100vh;
+  padding:40px 20px;
+}
+main{
+  max-width:560px;
+  margin:0 auto;
+  background:#fff;
+  border-radius:12px;
+  padding:32px;
+  box-shadow:0 4px 20px rgba(0,0,0,.06);
+}
+h1{
+  color:#0078d4;
+  margin-bottom:24px;
+  font-size:1.8em;
+}
+.new{
+  display:flex;
+  gap:8px;
+  margin-bottom:24px;
+}
+.new input{
+  flex:1;
+  padding:10px 14px;
+  border:1px solid #e1e4e8;
+  border-radius:6px;
+  font-size:15px;
+}
+.new input:focus{
+  outline:none;
+  border-color:#0078d4;
+}
+.new button{
+  padding:10px 20px;
+  background:#0078d4;
+  color:#fff;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:15px;
+}
+.new button:hover{background:#005a9e;}
+.new button:disabled{background:#ccc;cursor:not-allowed;}
+ul{list-style:none;}
+li{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 8px;
+  border-bottom:1px solid #f0f0f0;
+}
+li:last-child{border:none;}
+li input[type=checkbox]{
+  width:18px;
+  height:18px;
+  cursor:pointer;
+}
+li .title{
+  flex:1;
+  font-size:15px;
+}
+li.done .title{
+  text-decoration:line-through;
+  color:#999;
+}
+li .del{
+  color:#a4262c;
+  background:none;
+  border:none;
+  cursor:pointer;
+  font-size:13px;
+  opacity:.6;
+}
+li .del:hover{opacity:1;}
+.empty{
+  text-align:center;
+  color:#999;
+  padding:20px;
+}
+.err{
+  color:#a4262c;
+  background:#fce8e8;
+  padding:10px;
+  border-radius:6px;
+  margin-bottom:16px;
+  font-size:14px;
+}
+.loading{
+  text-align:center;
+  color:#666;
+  padding:20px;
+}
+
+/* ── 下拉框 (选分类) ─────────────────────── */
+.new select{
+  padding:10px 12px;
+  border:1px solid #e1e4e8;
+  border-radius:6px;
+  font-size:15px;
+  background:#fff;
+  cursor:pointer;
+}
+.new select:focus{outline:none;border-color:#0078d4;}
+
+/* ── 筛选栏 ─────────────────────────────── */
+.filter{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+  padding:12px;
+  background:#f6f7f9;
+  border-radius:8px;
+}
+.filter span{color:#666;font-size:13px;font-weight:600;}
+.filter button{
+  padding:6px 14px;
+  border:1px solid #e1e4e8;
+  border-radius:16px;
+  background:#fff;
+  cursor:pointer;
+  font-size:13px;
+  color:#666;
+}
+.filter button:hover{border-color:#0078d4;color:#0078d4;}
+.filter button.active{
+  background:#0078d4;
+  color:#fff;
+  border-color:#0078d4;
+}
+
+/* ── 分类标签徽章 ───────────────────────── */
+.tag{
+  display:inline-block;
+  padding:2px 10px;
+  border-radius:12px;
+  font-size:12px;
+  font-weight:600;
+  margin-right:8px;
+}
+.tag-学习{background:#e0e7ff;color:#4338ca;}   /* 蓝紫 */
+.tag-工作{background:#fef3c7;color:#a16207;}   /* 琥珀 */
+.tag-健康{background:#dcfce7;color:#15803d;}   /* 绿 */
+.tag-生活{background:#fce7f3;color:#be185d;}   /* 粉 */

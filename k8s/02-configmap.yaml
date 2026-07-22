@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: todo-config
+  namespace: todo
+data:
+  # 非敏感的配置项。改这里后 Pod 要重启才生效。
+  NODE_ENV: "production"
+  PORT: "8080"
+  LOG_LEVEL: "info"

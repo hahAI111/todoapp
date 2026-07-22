@@ -1,0 +1,48 @@
+// ══════════════════════════════════════════════════════════════
+// schema.prisma · 数据库表结构定义
+// --------------------------------------------------------------
+// Prisma 的 DSL (领域专用语言). 你在这里描述"数据库长什么样",
+// Prisma 帮你:
+//   1. 生成 SQL 建表 (npx prisma migrate)
+//   2. 生成 TypeScript 类型 (npx prisma generate)
+//   3. 提供强类型的数据库 API
+//
+// 改这个文件后必须跑: npx prisma migrate dev --name <改动说明>
+// ══════════════════════════════════════════════════════════════
+
+// ── 生成 Prisma Client (JavaScript/TypeScript 用它操作 DB) ──
+generator client {
+  provider = "prisma-client-js"
+}
+
+// ── 数据库配置 (连哪里, 用什么类型) ─────────────────────────
+datasource db {
+  provider = "postgresql"          // 用 PostgreSQL, 也可以是 mysql/sqlite/mongodb
+  url      = env("DATABASE_URL")   // 连接串从环境变量读, 不写死在代码里
+}
+
+// ── Todo 表定义 ─────────────────────────────────────────────
+// 每一行对应数据库表里一列
+model Todo {
+  id        Int      @id @default(autoincrement())
+  // ↑ 主键, 整数自增: 1, 2, 3, ...
+
+  title     String   @db.VarChar(200)
+  // ↑ 标题, 最多 200 字符 (@db.VarChar 精确指定 SQL 类型)
+
+  done      Boolean  @default(false)
+  // ↑ 是否完成, 默认 false
+
+  createdAt DateTime @default(now())
+  // ↑ 创建时间, 数据库自动填当前时间
+
+  updatedAt DateTime @updatedAt
+  // ↑ 更新时间, Prisma 每次更新这行时自动改
+
+  tag       String?  @db.VarChar(50)
+  // ↑ 分类标签 (可选). String? 里的 ? 表示"允许为空 (null)"
+  // ↑ 老数据没这字段也不报错, 直接是 null
+
+  // 索引: 按 done + createdAt 联合查询会快 (常用于"未完成的最近待办")
+  @@index([done, createdAt])
+}

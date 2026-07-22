@@ -1,0 +1,99 @@
+# GitHub Actions: push 到 main 分支自动构建镜像并部署到 AKS
+#
+# 前提: 在 GitHub 仓库 Settings → Secrets 里加两个 Secret:
+#   AZURE_CREDENTIALS  - 服务主体 JSON (见下)
+#   ACR_NAME           - 你的 ACR 名字 (比如 todoacr12345)
+#   RG_NAME            - 资源组名字
+#   AKS_NAME           - AKS 集群名字
+#
+# 创建服务主体命令 (本地跑一次):
+#   az ad sp create-for-rbac --name "gh-actions-todo" \
+#     --role Contributor \
+#     --scopes /subscriptions/<SUB_ID>/resourceGroups/<RG_NAME> \
+#     --sdk-auth
+# 把输出的 JSON 整个粘到 AZURE_CREDENTIALS 里.
+
+name: Build and Deploy to AKS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:   # 手动触发
+
+env:
+  IMAGE_TAG: ${{ github.sha }}
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Azure login
+      uses: azure/login@v2
+      with:
+        creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+    # ── 用 ACR 云端构建, 不需要本地 docker ─────
+    - name: Build backend image
+      run: |
+        az acr build \
+          --registry ${{ secrets.ACR_NAME }} \
+          --image todo-backend:${{ env.IMAGE_TAG }} \
+          --image todo-backend:latest \
+          ./todo-backend
+
+    - name: Build frontend image
+      run: |
+        az acr build \
+          --registry ${{ secrets.ACR_NAME }} \
+          --image todo-frontend:${{ env.IMAGE_TAG }} \
+          --image todo-frontend:latest \
+          ./todo-frontend
+
+    # ── 部署到 AKS ────────────────────────────
+    - name: Set AKS context
+      uses: azure/aks-set-context@v4
+      with:
+        resource-group: ${{ secrets.RG_NAME }}
+        cluster-name: ${{ secrets.AKS_NAME }}
+
+    - name: Ensure namespace + config
+      run: |
+        kubectl apply -f k8s/01-namespace.yaml
+        kubectl apply -f k8s/02-configmap.yaml
+        kubectl apply -f k8s/03-secret.yaml
+        kubectl apply -f k8s/04-postgres.yaml
+
+    - name: Substitute ACR name in Deployment YAML
+      run: |
+        sed -i "s|REPLACE_ACR|${{ secrets.ACR_NAME }}|g" k8s/05-backend-deployment.yaml
+        sed -i "s|REPLACE_ACR|${{ secrets.ACR_NAME }}|g" k8s/06-frontend-deployment.yaml
+
+    - name: Apply Deployments
+      run: |
+        kubectl apply -f k8s/05-backend-deployment.yaml
+        kubectl apply -f k8s/06-frontend-deployment.yaml
+        kubectl apply -f k8s/07-ingress.yaml
+        kubectl apply -f k8s/08-hpa.yaml
+
+    - name: Update to new image
+      run: |
+        kubectl set image deployment/backend \
+          backend=${{ secrets.ACR_NAME }}.azurecr.io/todo-backend:${{ env.IMAGE_TAG }} \
+          -n todo
+        kubectl set image deployment/frontend \
+          frontend=${{ secrets.ACR_NAME }}.azurecr.io/todo-frontend:${{ env.IMAGE_TAG }} \
+          -n todo
+
+    - name: Wait for rollout
+      run: |
+        kubectl rollout status deployment/backend -n todo --timeout=5m
+        kubectl rollout status deployment/frontend -n todo --timeout=5m
+
+    - name: Show state
+      run: |
+        kubectl get all -n todo
+        kubectl get ingress -n todo

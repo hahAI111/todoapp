@@ -1,0 +1,50 @@
+# NetworkPolicy: 只允许 backend Pod 访问 postgres, 其他任何 Pod 都拒绝
+# 前提: 集群装了支持 NetworkPolicy 的 CNI (Cilium / Calico)
+#       AKS 建集群时加 --network-policy cilium 就有了
+#
+# 验证:
+#   # 从 backend 访问 (通)
+#   kubectl exec -it -n todo deploy/backend -- sh
+#     nc -zv postgres 5432
+#
+#   # 从 frontend 访问 (不通, 被 NetworkPolicy 拒)
+#   kubectl exec -it -n todo deploy/frontend -- sh
+#     nc -zv postgres 5432
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: postgres-allow-from-backend
+  namespace: todo
+spec:
+  podSelector:
+    matchLabels:
+      app: postgres
+
+  policyTypes:
+  - Ingress
+
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: backend
+    ports:
+    - protocol: TCP
+      port: 5432
+
+---
+# 默认拒绝所有其它入站 (Zero Trust)
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: todo
+spec:
+  podSelector: {}       # 匹配 namespace 里所有 Pod
+  policyTypes:
+  - Ingress
+  # 空 ingress = 全部拒绝
+  # (但上面的 postgres-allow-from-backend 会给 postgres 开例外)
+  # ⚠️ 注意: 这条规则会把 frontend→backend, ingress→frontend 也拒绝!
+  # 学习时先注释掉这条, 或者补上 backend / frontend 的允许规则
