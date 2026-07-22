@@ -194,3 +194,4 @@ az group delete -n $RG --yes --no-wait
 5. **加功能**: 加个"分类标签"字段, 从 schema → API → UI 全套改一遍
 6. **加监控**: 开 Container Insights, 用 KQL 查日志
 # todoapp
+# todoapp
