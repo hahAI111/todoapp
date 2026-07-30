@@ -6,8 +6,7 @@ WORKDIR /app
 ARG VITE_API_URL=""
 ENV VITE_API_URL=$VITE_API_URL
 
-COPY package*.json .npmrc ./
-# 首次跑无 lock 文件, 用 npm install; 有 lock 后可以换回 npm ci
+COPY package*.json ./
 RUN npm install
 
 COPY . .

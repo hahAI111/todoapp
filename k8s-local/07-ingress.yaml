@@ -1,0 +1,38 @@
+# Ingress = 集群总前台, 一个入口按 URL 分发到不同 Service
+# 访问 http://todo.local
+#   /api/*  → backend Service (8080)
+#   /*      → frontend Service (80)
+#
+# 前提: minikube addons enable ingress (装 nginx-ingress-controller)
+#       hosts 文件加一行: <minikube ip>  todo.local
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: todo
+  namespace: todo
+  annotations:
+    # /api/xxx 传给 backend 时保留完整路径 (不 rewrite)
+    nginx.ingress.kubernetes.io/use-regex: "true"
+spec:
+  ingressClassName: nginx    # 用哪个 Ingress Controller (minikube 装的叫 nginx)
+  rules:
+  - host: todo.local
+    http:
+      paths:
+      # /api 前缀走 backend
+      - path: /api
+        pathType: Prefix
+        backend:
+          service:
+            name: backend
+            port:
+              number: 8080
+      # 其他都走 frontend (SPA)
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: frontend
+            port:
+              number: 80

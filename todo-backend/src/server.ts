@@ -5,8 +5,29 @@
 // 提供 /api/todos 系列接口 + /healthz /readyz 健康检查.
 // 数据库用 Prisma 操作 PostgreSQL.
 //
-// 启动命令: npm run dev  (背后跑 ts-node-dev, 改代码自动重启)
+// Day 20-21: 集成 Application Insights, 自动追踪每个请求 + Prisma SQL
 // ═══════════════════════════════════════════════════════════════
+
+// ── Application Insights (必须在其他 import 之前初始化, 才能自动 instrument!) ──
+// 只要设置 APPLICATIONINSIGHTS_CONNECTION_STRING 环境变量, SDK 自动上报:
+//   - HTTP 请求 (每个 /api/todos 请求)
+//   - HTTP 依赖 (调用外部 API)
+//   - 数据库调用 (Prisma → postgres)
+//   - 异常
+//   - 自定义指标
+if (process.env.APPLICATIONINSIGHTS_CONNECTION_STRING) {
+  const appInsights = require('applicationinsights');
+  appInsights
+    .setup(process.env.APPLICATIONINSIGHTS_CONNECTION_STRING)
+    .setAutoCollectRequests(true)
+    .setAutoCollectPerformance(true, true)
+    .setAutoCollectExceptions(true)
+    .setAutoCollectDependencies(true)     // 关键: 自动追踪 Prisma → postgres
+    .setAutoCollectConsole(true, true)    // console.log 也上报
+    .setSendLiveMetrics(true)
+    .start();
+  console.log('Application Insights started');
+}
 
 // ── 依赖导入 ──────────────────────────────────────────────────
 import express, { Request, Response, NextFunction } from 'express';

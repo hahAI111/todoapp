@@ -1,0 +1,99 @@
+# NetworkPolicy = K8s 内部网络防火墙
+# 默认: pod 之间可以随便互相访问 (什么都通)
+# 装 NetworkPolicy 后: 只有明确允许的流量才通
+#
+# 我这里定义:
+#   1. postgres 只允许 backend pod 访问 (Day 19 后已切到 Azure DB 但保留 pod 学习)
+#   2. backend 只接受来自 frontend + ingress-nginx 的流量
+#   3. frontend 只接受来自 ingress-nginx 的流量
+#   4. 所有 pod 都能出公网 (要拉镜像 / 连 Azure DB)
+
+# ────────────────────────────────────
+# 1. postgres 入站限制
+# ────────────────────────────────────
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: postgres-allow-backend
+  namespace: todo
+spec:
+  podSelector:
+    matchLabels:
+      app: postgres
+  policyTypes:
+  - Ingress                         # 只管入站
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: backend              # 只允许 backend
+    ports:
+    - protocol: TCP
+      port: 5432
+
+---
+# ────────────────────────────────────
+# 2. backend 入站限制
+# ────────────────────────────────────
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: backend-allow-frontend-ingress
+  namespace: todo
+spec:
+  podSelector:
+    matchLabels:
+      app: backend
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: frontend             # 允许 frontend
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: ingress-nginx    # 允许 ingress-nginx
+    ports:
+    - protocol: TCP
+      port: 8080
+
+---
+# ────────────────────────────────────
+# 3. frontend 入站限制 (只允许 Ingress Controller 打)
+# ────────────────────────────────────
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: frontend-allow-ingress
+  namespace: todo
+spec:
+  podSelector:
+    matchLabels:
+      app: frontend
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: ingress-nginx
+    ports:
+    - protocol: TCP
+      port: 80
+
+---
+# ────────────────────────────────────
+# 4. 全局出站放行 (允许 pod 连公网 - 拉镜像, 连 Azure DB, 上报 App Insights)
+# ────────────────────────────────────
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-all-egress
+  namespace: todo
+spec:
+  podSelector: {}                   # 所有 pod
+  policyTypes:
+  - Egress
+  egress:
+  - {}                              # 允许出到任何地方

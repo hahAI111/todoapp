@@ -37,3 +37,14 @@ todo-backend/prisma/migrations/dev*
 
 # K8s local
 kubeconfig
+
+# ⚠️ 不 push 明文 Secret (公开仓库!)
+k8s-aks/03-secret.yaml
+k8s-local/03-secret.yaml
+
+# 备份文件
+*.acr.bak
+*.minikube.bak
+
+# node_modules.bak (Windows 长路径清理残留)
+node_modules.bak/

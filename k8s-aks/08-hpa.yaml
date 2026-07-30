@@ -1,0 +1,62 @@
+# HPA = Horizontal Pod Autoscaler
+# 自动调节 Deployment 的副本数 (根据 CPU/内存指标)
+#
+# 逻辑:
+#   - 平常 CPU 使用低 → 保持 min 副本 (省钱)
+#   - 有流量 CPU 涨到 60% → 加 pod
+#   - 涨到 max 就不再加 (避免失控)
+#
+# 前提: Deployment 里必须写 resources.requests.cpu, 否则 HPA 不知道基线
+
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: backend
+  namespace: todo
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: backend
+
+  minReplicas: 2                # 至少 2 个 (高可用)
+  maxReplicas: 10               # 最多 10 个 (成本控制)
+
+  metrics:
+  # ── CPU 指标 ──────────────────────────────
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 60  # 平均 CPU 到 60% 就加
+
+  # ── 内存指标 ──────────────────────────────
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80  # 平均内存到 80% 就加
+
+  # ── 扩缩行为 (v2 特性, 关键!) ─────────────
+  behavior:
+    scaleUp:
+      # 扩容快: 15 秒稳定后, 每次翻倍或加 4 个
+      stabilizationWindowSeconds: 15
+      policies:
+      - type: Percent
+        value: 100      # 每 30 秒最多翻倍
+        periodSeconds: 30
+      - type: Pods
+        value: 4        # 每 30 秒最多加 4 个
+        periodSeconds: 30
+      selectPolicy: Max  # 选更激进的策略
+
+    scaleDown:
+      # 缩容慢: 5 分钟稳定, 避免流量突降误缩
+      stabilizationWindowSeconds: 300
+      policies:
+      - type: Percent
+        value: 50       # 每 60 秒最多缩 50%
+        periodSeconds: 60

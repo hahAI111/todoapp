@@ -1,0 +1,28 @@
+# ClusterIssuer = 集群级的证书签发器 (谁签, 用什么方式)
+#
+# 我们用 Let's Encrypt production (真实证书):
+#   - 有 rate limit (同一域名每周 5 次), 学习一次够
+#   - 也可以用 staging (letsencrypt-staging) 无限次但浏览器不认
+
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-prod
+spec:
+  acme:
+    # Let's Encrypt production API 地址
+    server: https://acme-v02.api.letsencrypt.org/directory
+
+    # 邮箱 · Let's Encrypt 快过期时会发提醒 (cert-manager 自动续签所以不需要人工响应)
+    email: jingw0129@gmail.com
+
+    # 存放 Let's Encrypt 账号私钥的 Secret
+    privateKeySecretRef:
+      name: letsencrypt-prod-account-key
+
+    # HTTP-01 challenge: Let's Encrypt 会来访问你的域名验证
+    solvers:
+    - http01:
+        ingress:
+          # 用哪个 Ingress Controller 来处理 challenge
+          ingressClassName: nginx

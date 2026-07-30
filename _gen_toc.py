@@ -8,8 +8,8 @@ with open(p, 'r', encoding='utf-8') as f:
 # 1. 幂等: 删掉之前生成的 (如果有)
 s = re.sub(r'<!-- === AUTO-TOC START ===.*?<!-- === AUTO-TOC END === -->\n?', '', s, flags=re.DOTALL)
 s = re.sub(r'<!-- === STUDY PLAN START ===.*?<!-- === STUDY PLAN END === -->\n?', '', s, flags=re.DOTALL)
-# 移除脚本重跑时可能重复加的 id (只清 sec-\d+)
-s = re.sub(r'\s+id="sec-\d+"', '', s)
+# 移除脚本重跑时可能重复加的 id (清 sec-\d+ 和带字母后缀的 sec-\d+[a-z])
+s = re.sub(r'\s+id="sec-\d+[a-z]?"', '', s)
 
 # 2. 给所有 h2/h3 加 id (从 001 开始编号)
 count = {'n': 0}
@@ -33,7 +33,7 @@ def clean_text(raw):
     return html_mod.escape(txt, quote=True)
 
 items = []
-for m in re.finditer(r'<(h2|h3)([^>]*?)\sid="(sec-\d+)"[^>]*>(.*?)</\1>', s, re.DOTALL):
+for m in re.finditer(r'<(h2|h3)([^>]*?)\sid="(sec-\d+[a-z]?)"[^>]*>(.*?)</\1>', s, re.DOTALL):
     lvl, slug, raw = m.group(1), m.group(3), m.group(4)
     text = clean_text(raw)
     if not text:
@@ -65,11 +65,13 @@ plan_html = """<!-- === STUDY PLAN START === -->
 <h3>Week 1 · 打通全栈本地环境</h3>
 <table style="width:100%;border-collapse:collapse;margin:12px 0;">
 <tr style="background:#f6f8fa;"><th style="border:1px solid #e1e4e8;padding:8px 12px;text-align:left;">天</th><th style="border:1px solid #e1e4e8;padding:8px 12px;text-align:left;">目标</th><th style="border:1px solid #e1e4e8;padding:8px 12px;text-align:left;">产出</th></tr>
-<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 1</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">环境自检 + 本地跑通 Todo App (postgres + node + react)</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">已完成 (见下方日志)</td></tr>
-<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 2</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">读 server.ts 和 App.tsx 的注释; 用 F12 Network 观察请求</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">笔记: 一个请求走过的每一层</td></tr>
-<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 3</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">加一个 "分类标签" 字段: schema → migrate → server.ts → App.tsx 全套改</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">Todo 有了 tag 字段</td></tr>
-<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 4</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">加一个新 API: 按 tag 过滤; 前端加下拉筛选</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">前后端都改一遍</td></tr>
-<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 5-7</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">熟悉常用 Linux 命令 + Docker 基础 + git 提交项目到 GitHub</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">项目进 GitHub</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 1</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">环境自检 + 本地跑通 Todo App (postgres + node + react)</td><td style="border:1px solid #e1e4e8;padding:8px 12px;color:#107c10;font-weight:600;">✅ 已完成</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 2</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">读 server.ts 和 App.tsx 的注释; 用 F12 Network 观察请求</td><td style="border:1px solid #e1e4e8;padding:8px 12px;color:#107c10;font-weight:600;">✅ 已完成</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 3</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">加一个 "分类标签" 字段: schema → migrate → server.ts → App.tsx 全套改</td><td style="border:1px solid #e1e4e8;padding:8px 12px;color:#107c10;font-weight:600;">✅ 已完成</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 4</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">前端加 tag 筛选栏 (顺手做完)</td><td style="border:1px solid #e1e4e8;padding:8px 12px;color:#107c10;font-weight:600;">✅ 已完成</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 5</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">git init + 提交项目到 GitHub</td><td style="border:1px solid #e1e4e8;padding:8px 12px;color:#107c10;font-weight:600;">✅ 已完成</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 6</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">熟悉 20 个 Linux 常用命令</td><td style="border:1px solid #e1e4e8;padding:8px 12px;color:#107c10;font-weight:600;">✅ 已完成</td></tr>
+<tr><td style="border:1px solid #e1e4e8;padding:8px 12px;">Day 7</td><td style="border:1px solid #e1e4e8;padding:8px 12px;">Docker 基础概念 + 常用命令</td><td style="border:1px solid #e1e4e8;padding:8px 12px;color:#107c10;font-weight:600;">✅ 已完成 · Week 1 收官! 🎉</td></tr>
 </table>
 
 <h3>Week 2 · Kubernetes 基础 (本地 minikube)</h3>

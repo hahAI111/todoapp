@@ -1,0 +1,64 @@
+# Frontend = nginx 静态服务 (AKS 版)
+# 跟 k8s-local/06-frontend.yaml 的差别:
+#   1. image 加了 ACR 前缀
+#   2. 删掉 imagePullPolicy: Never
+#   3. Day 18 会挂 Ingress + Azure LB 公网 IP
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: todo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+      - name: frontend
+        image: todoacrjw2026.azurecr.io/todo-frontend:v1
+        ports:
+        - containerPort: 80
+
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            cpu: 200m
+            memory: 128Mi
+
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 80
+          periodSeconds: 20
+          failureThreshold: 3
+
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 80
+          periodSeconds: 10
+          failureThreshold: 3
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: todo
+spec:
+  # Day 18: 有 Ingress 后, frontend 不再直接暴露公网
+  # 改回 ClusterIP, 释放 57.152.25.223 那个 LB IP 省钱
+  type: ClusterIP
+  selector:
+    app: frontend
+  ports:
+  - port: 80
+    targetPort: 80

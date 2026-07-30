@@ -4,3 +4,5 @@ dist
 .env.local
 npm-debug.log
 prisma/migrations/dev*
+Dockerfile*.bak
+.npmrc

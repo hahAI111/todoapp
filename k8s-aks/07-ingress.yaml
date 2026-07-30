@@ -1,0 +1,42 @@
+# Ingress + HTTPS (Day 18 阶段 5)
+#
+# 新增 2 个关键部分:
+#   1. annotations: cert-manager.io/cluster-issuer  ← 让 cert-manager 自动申请证书
+#   2. spec.tls                                     ← 告诉 Ingress "这个 host 用哪个 Secret 的证书"
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: todo
+  namespace: todo
+  annotations:
+    # 告诉 cert-manager 用 letsencrypt-prod ClusterIssuer 申请证书
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  ingressClassName: nginx
+
+  # TLS 配置: aimeelan.duckdns.org 的证书存在 Secret todo-tls 里
+  # 现在 Secret 不存在, cert-manager 会自动申请填充
+  tls:
+  - hosts:
+    - aimeelan.duckdns.org
+    secretName: todo-tls
+
+  rules:
+  - host: aimeelan.duckdns.org
+    http:
+      paths:
+      - path: /api
+        pathType: Prefix
+        backend:
+          service:
+            name: backend
+            port:
+              number: 8080
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: frontend
+            port:
+              number: 80

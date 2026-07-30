@@ -1,0 +1,80 @@
+# Backend = Node.js + Express + Prisma
+# Day 9-10: 基础 Deployment + Service
+# Day 12: 加 3 种探针 + resources 限额
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: todo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: backend
+        image: todo-backend:v1
+        imagePullPolicy: Never          # 用本地 minikube 里的镜像
+        ports:
+        - containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: todo-config
+        - secretRef:
+            name: todo-secret
+
+        # ── Day 12: 资源限制 ──────────────────────────────────
+        resources:
+          requests:              # 保底要多少 (调度依据, node 必须有这么多才放)
+            cpu: 50m             # 50 millicore = 0.05 核
+            memory: 128Mi
+          limits:                # 天花板 (超了 CPU 限流, 内存 OOMKilled)
+            cpu: 500m            # 0.5 核
+            memory: 256Mi
+
+        # ── Day 12: 3 种探针 ──────────────────────────────────
+        # startupProbe: 启动检查, 通过之前不启动 liveness. 应对慢启动 (跑 prisma migrate)
+        startupProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          failureThreshold: 30   # 30 * 2 = 60 秒启动上限
+          periodSeconds: 2
+
+        # livenessProbe: "进程还活着吗?" 挂了重启容器
+        # 只查进程健康, 不查 DB (DB 断了不该重启 backend)
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          periodSeconds: 20
+          failureThreshold: 3
+
+        # readinessProbe: "现在能处理请求吗?" 挂了从 Service 摘掉不给流量
+        # 查 DB 连通性, DB 断开时前端不会拿到 500
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: 8080
+          periodSeconds: 10
+          failureThreshold: 3
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: todo
+spec:
+  type: ClusterIP    # 集群内 http://backend:8080 就能访问
+  selector:
+    app: backend
+  ports:
+  - port: 8080
+    targetPort: 8080
