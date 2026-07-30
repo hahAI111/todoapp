@@ -44,7 +44,7 @@ jobs:
 
     # ── 用 ACR 云端构建 (不需要本地 docker) ─────
     - name: Build backend image
-      working-directory: fullstack-lab/todo-backend
+      working-directory: todo-backend
       run: |
         az acr build \
           --registry ${{ env.ACR_NAME }} \
@@ -55,7 +55,7 @@ jobs:
           .
 
     - name: Build frontend image
-      working-directory: fullstack-lab/todo-frontend
+      working-directory: todo-frontend
       run: |
         az acr build \
           --registry ${{ env.ACR_NAME }} \
@@ -73,7 +73,7 @@ jobs:
         cluster-name: ${{ env.AKS_NAME }}
 
     - name: Apply base resources
-      working-directory: fullstack-lab
+      working-directory: .
       run: |
         kubectl apply -f k8s-aks/01-namespace.yaml
         kubectl apply -f k8s-aks/02-configmap.yaml
